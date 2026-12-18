@@ -49,7 +49,7 @@
     <meta name="twitter:title" content="UniRoll — Universal Attendance Register PWA" />
     <meta
       name="twitter:description"
-      content="Universal offline-first attendance register with link-only college logo branding, flexible roll ranges, 6 studio themes, and PNG/PDF/CSV/Print exports."
+      content="Universal offline-first attendance register with link-only college logo branding, flexible roll ranges, White/Black/Auto themes, and PNG/PDF/CSV/Print exports."
     />
     <meta name="twitter:image" content="https://uniroll-csl.netlify.app/assets/social/og-image.png" />
     <meta name="twitter:image:alt" content="UniRoll Universal Attendance Register Preview Card" />
@@ -87,7 +87,7 @@
               "Optional student name roster mapping and multi-class presets",
               "Local-first daily attendance history log and JSON backup/restore",
               "Shareable institution and class setup URLs (?cfg=...)",
-              "6 studio color themes (Paper Light, Midnight Dark, Nordic Slate, Obsidian AMOLED, Forest Pine, Tokyo Dusk)",
+              "Minimalist White, Black, and Auto themes with custom institution accent color",
               "Offline-first PWA exporting PNG, A4 PDF, Web Share, WhatsApp summary text, UTF-8 CSV, and Print sheets"
             ]
           },
@@ -198,11 +198,20 @@
             <span class="btn-label">Setup</span>
           </button>
 
-          <button id="theme-button" class="topbar-btn" type="button" aria-label="Cycle studio color theme" title="Switch color palette">
+          <button id="theme-button" class="topbar-btn" type="button" aria-label="Cycle theme (Auto, White, Black)" title="Theme: Auto / White / Black">
             <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3a9 9 0 000 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0021 11.8C21 6.9 17 3 12 3z" stroke="currentColor" stroke-width="2" fill="none" />
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none" />
+              <path d="M12 3a9 9 0 000 18V3z" fill="currentColor" />
             </svg>
             <span id="theme-label" class="btn-label">Auto</span>
+          </button>
+
+          <button id="about-button" class="topbar-btn" type="button" aria-label="About UniRoll" title="About UniRoll">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none" />
+              <path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="btn-label">About</span>
           </button>
 
           <button id="palette-button" class="topbar-btn topbar-btn-kbd" type="button" title="Command Palette (Ctrl+K)">
@@ -258,16 +267,11 @@
       </section>
 
       <main class="workspace" id="main-workspace" data-mobile-view="entry">
-        <div id="mobile-view-bar" class="mobile-view-bar" aria-label="Mobile view switcher">
-          <div class="segmented-control" role="group" aria-label="Switch workspace panel">
-            <button id="mobile-tab-entry" class="seg-btn is-active" type="button" aria-pressed="true">
-              Mark Entry
-            </button>
-            <button id="mobile-tab-register" class="seg-btn" type="button" aria-pressed="false">
-              Register Output
-            </button>
-          </div>
+        <div id="mobile-view-bar" class="mobile-view-bar" aria-label="Mobile quick summary">
           <div id="mobile-quick-stats" class="quick-stats-pill" aria-live="polite">0 / 52 &middot; 0%</div>
+          <div class="mobile-strip-actions">
+            <button id="mobile-quick-save-btn" class="primary-button btn-sm" type="button">Save Entry</button>
+          </div>
         </div>
 
         <div class="studio-split">
@@ -443,16 +447,54 @@
 
       <footer class="studio-footer" aria-label="Workspace status bar">
         <span id="footer-status" class="footer-left">52 Active Rolls &middot; Present Mode &middot; Local-First</span>
-        <span class="footer-right">Crystal Studio Labs &rsaquo; UniRoll</span>
+        <span class="footer-right">
+          <button id="footer-about-btn" class="footer-link-btn" type="button">Crystal Studio Labs &rsaquo; About UniRoll</button>
+        </span>
       </footer>
 
-      <div id="mobile-export-bar" class="mobile-export-bar" aria-label="Quick mobile actions">
-        <button class="mobile-bar-btn mobile-bar-primary" id="mobile-save-btn" type="button">Save</button>
-        <button class="mobile-bar-btn" id="mobile-png-btn" type="button">PNG</button>
-        <button class="mobile-bar-btn" id="mobile-pdf-btn" type="button">PDF</button>
-        <button class="mobile-bar-btn" id="mobile-share-btn" type="button">Share</button>
-        <button class="mobile-bar-btn" id="mobile-copy-btn" type="button">Copy</button>
-      </div>
+      <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button id="nav-entry-btn" class="bottom-nav-btn is-active" type="button" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            <path d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <span>Entry</span>
+        </button>
+
+        <button id="nav-register-btn" class="bottom-nav-btn" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" fill="none" />
+            <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" fill="none" />
+            <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" fill="none" />
+            <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" fill="none" />
+          </svg>
+          <span>Register</span>
+        </button>
+
+        <button id="nav-export-btn" class="bottom-nav-btn" type="button" aria-haspopup="dialog">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <span>Export</span>
+        </button>
+
+        <button id="nav-history-btn" class="bottom-nav-btn" type="button" aria-haspopup="dialog">
+          <span class="nav-icon-wrap">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8v4l3 2m6-2a9 9 0 11-3.2-6.9M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+            <span id="mobile-history-badge" class="nav-badge" hidden>0</span>
+          </span>
+          <span>History</span>
+        </button>
+
+        <button id="nav-menu-btn" class="bottom-nav-btn" type="button" aria-haspopup="dialog">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </nav>
     </div>
 
     <!-- Command Palette Modal (Ctrl+K) -->
@@ -611,15 +653,11 @@
 
             <div class="form-grid-2">
               <div class="field-group">
-                <label for="setup-theme">Studio color theme</label>
+                <label for="setup-theme">Appearance theme</label>
                 <select id="setup-theme">
                   <option value="auto">Auto (follow system)</option>
-                  <option value="paper">Paper Light</option>
-                  <option value="midnight">Midnight Dark</option>
-                  <option value="nordic">Nordic Slate</option>
-                  <option value="obsidian">Obsidian AMOLED</option>
-                  <option value="forest">Forest Pine</option>
-                  <option value="tokyo">Tokyo Dusk</option>
+                  <option value="light">White (Light)</option>
+                  <option value="dark">Black (Dark)</option>
                 </select>
               </div>
               <div class="field-group">
@@ -868,6 +906,189 @@
           <p id="history-empty" class="history-empty" hidden>
             No saved attendance records match your filter yet. Use <strong>Save Entry</strong> to log a register.
           </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- About UniRoll Modal -->
+    <div
+      id="about-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="about-modal-title"
+      hidden
+    >
+      <div class="modal-dialog about-dialog" role="document">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Crystal Studio Labs</p>
+            <h2 id="about-modal-title">About UniRoll</h2>
+          </div>
+          <button
+            id="close-about-btn"
+            class="modal-close-btn"
+            type="button"
+            aria-label="Close about dialog"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="modal-body about-body">
+          <section class="about-hero-card">
+            <div class="about-hero-top">
+              <div class="about-brand-cluster">
+                <div class="about-logo-box">
+                  <img src="./assets/icons/icon.svg" alt="UniRoll Logo" />
+                </div>
+                <div>
+                  <div class="about-title-line">
+                    <h3 class="about-wordmark">UNI<span>ROLL</span></h3>
+                    <span class="about-pill-accent">v1.0.0</span>
+                    <span class="about-pill-muted">Web &amp; PWA</span>
+                  </div>
+                  <p class="about-credits">
+                    Developed by
+                    <a href="https://github.com/Crystal-Studio-Labs" target="_blank" rel="noopener noreferrer">Crystal Studio Labs</a>
+                    &middot;
+                    <a href="https://sahooshuvranshu.is-a.dev" target="_blank" rel="noopener noreferrer">Shuvransu Sekhar Sahoo</a>
+                  </p>
+                </div>
+              </div>
+              <div id="about-local-stats" class="about-vault-badge">1 preset &middot; 0 saved logs</div>
+            </div>
+            <p class="about-lead">
+              UniRoll is an open-source, offline-first Universal Attendance Register designed for speed,
+              institution flexibility, and complete local data ownership across desktop and mobile.
+            </p>
+          </section>
+
+          <section class="about-section">
+            <p class="eyebrow">Architecture &amp; Local-First Privacy</p>
+            <div class="about-cards-grid">
+              <article class="about-info-card">
+                <h4>Zero-Backend Local Vault</h4>
+                <p>
+                  Attendance entries, class presets, and history logs live inside browser
+                  <code>localStorage</code> (<code>uniroll_register_v2</code>) with zero servers or tracking.
+                </p>
+              </article>
+              <article class="about-info-card">
+                <h4>Link-Only Logo Branding</h4>
+                <p>
+                  Accepts public <code>http(s)://</code> logo URLs with zero file uploads, probing CORS
+                  automatically and falling back to an SVG monogram when blocked.
+                </p>
+              </article>
+              <article class="about-info-card">
+                <h4>Flexible Rosters &amp; Modes</h4>
+                <p>
+                  Custom roll ranges up to 500, prefixes, zero-padding, exclusions, student names,
+                  Present/Absent toggle, and click-to-toggle register tiles.
+                </p>
+              </article>
+              <article class="about-info-card">
+                <h4>100% Offline PWA Exports</h4>
+                <p>
+                  Bundles <code>html2canvas</code>, <code>jsPDF</code>, fonts, and Service Worker caching so
+                  PNG, A4 PDF, CSV, Summary Text, and Print sheets work offline.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="about-section">
+            <p class="eyebrow">Links &amp; Documentation</p>
+            <div class="about-links-grid">
+              <a class="about-link-card" href="https://uniroll-csl.netlify.app/" target="_blank" rel="noopener noreferrer">
+                <strong>Live Web App</strong>
+                <span>uniroll-csl.netlify.app</span>
+              </a>
+              <a class="about-link-card" href="https://github.com/Crystal-Studio-Labs/UniRoll" target="_blank" rel="noopener noreferrer">
+                <strong>GitHub Repository</strong>
+                <span>Crystal-Studio-Labs/UniRoll</span>
+              </a>
+              <a class="about-link-card" href="https://github.com/Crystal-Studio-Labs/UniRoll/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+                <strong>MIT License</strong>
+                <span>Open-source permissive license</span>
+              </a>
+              <a class="about-link-card" href="https://github.com/Crystal-Studio-Labs/UniRoll/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">
+                <strong>Security Policy</strong>
+                <span>Hardening &amp; responsible disclosure</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <footer class="modal-footer">
+          <p class="modal-footer-note">&copy; 2026 Crystal Studio Labs</p>
+          <button id="about-done-btn" class="primary-button" type="button">Close</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Mobile Export Action Sheet -->
+    <div
+      id="mobile-export-sheet"
+      class="modal-backdrop modal-backdrop-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobile-export-sheet-title"
+      hidden
+    >
+      <div class="sheet-dialog" role="document">
+        <header class="sheet-header">
+          <h2 id="mobile-export-sheet-title">Save &amp; Export Register</h2>
+          <button id="close-export-sheet-btn" class="modal-close-btn" type="button" aria-label="Close export menu">&times;</button>
+        </header>
+        <div class="sheet-list">
+          <button id="sheet-save-btn" class="sheet-action sheet-action-primary" type="button">Save Entry to History</button>
+          <button id="sheet-png-btn" class="sheet-action" type="button">Download PNG Image (.png)</button>
+          <button id="sheet-pdf-btn" class="sheet-action" type="button">Export A4 PDF (.pdf)</button>
+          <button id="sheet-share-btn" class="sheet-action" type="button">Share Register Card</button>
+          <button id="sheet-copy-btn" class="sheet-action" type="button">Copy Summary Text (WhatsApp)</button>
+          <button id="sheet-csv-btn" class="sheet-action" type="button">Export Roster CSV (.csv)</button>
+          <button id="sheet-print-btn" class="sheet-action" type="button">Print / Save Sheet as PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu Sheet -->
+    <div
+      id="mobile-menu-sheet"
+      class="modal-backdrop modal-backdrop-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobile-menu-sheet-title"
+      hidden
+    >
+      <div class="sheet-dialog" role="document">
+        <header class="sheet-header">
+          <h2 id="mobile-menu-sheet-title">UniRoll Navigation</h2>
+          <button id="close-menu-sheet-btn" class="modal-close-btn" type="button" aria-label="Close navigation menu">&times;</button>
+        </header>
+        <div class="sheet-list">
+          <button id="sheet-setup-btn" class="sheet-action" type="button">
+            <span>Setup &amp; College Branding</span>
+            <span class="sheet-meta">Logo URL, Rolls</span>
+          </button>
+          <button id="sheet-theme-btn" class="sheet-action" type="button">
+            <span>Switch Theme</span>
+            <span id="mobile-menu-theme-badge" class="sheet-meta">Auto</span>
+          </button>
+          <button id="sheet-about-btn" class="sheet-action" type="button">
+            <span>About UniRoll</span>
+            <span class="sheet-meta">Crystal Studio Labs</span>
+          </button>
+          <button id="sheet-palette-btn" class="sheet-action" type="button">
+            <span>Command Palette</span>
+            <span class="sheet-meta">Quick Actions</span>
+          </button>
+          <button id="sheet-install-btn" class="sheet-action sheet-action-primary" type="button" hidden>
+            <span>Install UniRoll App</span>
+            <span class="sheet-meta">Offline PWA</span>
+          </button>
         </div>
       </div>
     </div>
