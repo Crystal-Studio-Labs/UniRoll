@@ -274,5 +274,398 @@
       </div>
     </div>
 
+    <div
+      id="setup-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="setup-modal-title"
+      hidden
+    >
+      <div class="modal-dialog" role="document">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Universal configuration</p>
+            <h2 id="setup-modal-title">Setup &amp; Branding</h2>
+          </div>
+          <button
+            id="close-setup-btn"
+            class="modal-close-btn"
+            type="button"
+            aria-label="Close setup dialog"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="modal-tabs" role="tablist" aria-label="Setup sections">
+          <button
+            id="tab-btn-branding"
+            class="modal-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-panel-branding"
+            data-tab="branding"
+          >
+            Institution &amp; Logo
+          </button>
+          <button
+            id="tab-btn-class"
+            class="modal-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-class"
+            data-tab="class"
+          >
+            Class &amp; Roll Range
+          </button>
+          <button
+            id="tab-btn-roster"
+            class="modal-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-roster"
+            data-tab="roster"
+          >
+            Student Roster
+          </button>
+          <button
+            id="tab-btn-share"
+            class="modal-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-share"
+            data-tab="share"
+          >
+            Share &amp; Backup
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <section
+            id="tab-panel-branding"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-btn-branding"
+          >
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="setup-institution">Institution name</label>
+                <input
+                  id="setup-institution"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g. National Institute of Technology"
+                />
+              </div>
+              <div class="field-group">
+                <label for="setup-department">Department / Program</label>
+                <input
+                  id="setup-department"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g. Dept. of Computer Science"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="setup-logo-url">College logo link (URL only)</label>
+                <button id="setup-logo-clear" class="text-button" type="button">Clear logo</button>
+              </div>
+              <div class="url-input-row">
+                <input
+                  id="setup-logo-url"
+                  type="url"
+                  inputmode="url"
+                  placeholder="https://example.edu/assets/logo.png"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="logo-preview-card">
+                <div class="logo-preview-frame">
+                  <img id="setup-logo-preview" class="logo-preview-img" alt="College logo preview" />
+                </div>
+                <div class="logo-preview-meta">
+                  <span id="setup-logo-cors-badge" class="cors-badge">Monogram fallback active</span>
+                  <p id="setup-logo-hint" class="field-hint">
+                    Paste a direct https:// or http:// image link. If the host blocks CORS, PNG/PDF export automatically uses your crisp institution monogram while preview &amp; Print show the linked image.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="setup-theme">Appearance theme</label>
+                <select id="setup-theme">
+                  <option value="auto">Auto (follow system)</option>
+                  <option value="light">Editorial Paper Light</option>
+                  <option value="dark">High-Contrast Dark</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="setup-accent-color">Accent color</label>
+                <div class="accent-controls">
+                  <input id="setup-accent-color" type="color" value="#176b5a" aria-label="Custom accent color picker" />
+                  <input
+                    id="setup-accent-hex"
+                    type="text"
+                    maxlength="7"
+                    spellcheck="false"
+                    value="#176b5a"
+                    aria-label="Accent color hex code"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Accent presets</span>
+              <div id="setup-accent-swatches" class="swatch-list" role="group" aria-label="Preset accent colors"></div>
+            </div>
+
+            <div class="checkbox-row">
+              <input id="setup-export-light-card" type="checkbox" checked />
+              <label for="setup-export-light-card">
+                Always export light paper card for PNG / PDF when dark mode is active
+              </label>
+            </div>
+          </section>
+
+          <section
+            id="tab-panel-class"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-btn-class"
+            hidden
+          >
+            <div class="preset-bar">
+              <div class="preset-select-wrap">
+                <label for="setup-preset-select">Manage preset</label>
+                <select id="setup-preset-select"></select>
+              </div>
+              <div class="preset-btn-group">
+                <button id="preset-save-btn" class="primary-button btn-sm" type="button">Save</button>
+                <button id="preset-new-btn" class="secondary-button btn-sm" type="button">New</button>
+                <button id="preset-duplicate-btn" class="secondary-button btn-sm" type="button">Duplicate</button>
+                <button id="preset-delete-btn" class="danger-button btn-sm" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="setup-preset-name">Preset name</label>
+                <input id="setup-preset-name" type="text" maxlength="64" placeholder="e.g. CSE Sec C - Sem 4" />
+              </div>
+              <div class="field-group">
+                <label for="setup-section">Section / Batch</label>
+                <input id="setup-section" type="text" maxlength="24" placeholder="e.g. C" />
+              </div>
+              <div class="field-group">
+                <label for="setup-subject">Subject / Course</label>
+                <input id="setup-subject" type="text" maxlength="64" placeholder="e.g. Operating Systems" />
+              </div>
+              <div class="field-group">
+                <label for="setup-faculty">Faculty</label>
+                <input id="setup-faculty" type="text" maxlength="64" placeholder="e.g. Dr. M. Sen" />
+              </div>
+              <div class="field-group">
+                <label for="setup-period">Period / Time slot</label>
+                <input id="setup-period" type="text" maxlength="32" placeholder="e.g. Period 2 (10:00)" />
+              </div>
+              <div class="field-group">
+                <label for="setup-group-size">Card group size</label>
+                <select id="setup-group-size">
+                  <option value="4">Groups of 4</option>
+                  <option value="5">Groups of 5</option>
+                  <option value="10">Groups of 10</option>
+                  <option value="auto">Auto-balance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-4">
+              <div class="field-group">
+                <label for="setup-start-roll">Start roll</label>
+                <input id="setup-start-roll" type="number" min="0" step="1" />
+              </div>
+              <div class="field-group">
+                <label for="setup-end-roll">End roll</label>
+                <input id="setup-end-roll" type="number" min="0" step="1" />
+              </div>
+              <div class="field-group">
+                <label for="setup-prefix">Roll prefix</label>
+                <input id="setup-prefix" type="text" maxlength="16" placeholder="e.g. 24CSE" />
+              </div>
+              <div class="field-group">
+                <label for="setup-zero-pad">Zero-pad</label>
+                <input id="setup-zero-pad" type="number" min="0" max="6" step="1" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="setup-excluded-rolls">Excluded / dropped rolls</label>
+              <input
+                id="setup-excluded-rolls"
+                type="text"
+                spellcheck="false"
+                placeholder="e.g. 13, 27-29"
+              />
+              <p id="setup-roster-preview" class="field-hint">52 active rolls (1 &ndash; 52)</p>
+            </div>
+          </section>
+
+          <section
+            id="tab-panel-roster"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-btn-roster"
+            hidden
+          >
+            <div class="checkbox-row">
+              <input id="setup-show-names" type="checkbox" />
+              <label for="setup-show-names">Show student names on the register card</label>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="setup-roster-text">Student roster (optional)</label>
+                <span id="setup-roster-name-count" class="field-hint-inline">0 names mapped</span>
+              </div>
+              <textarea
+                id="setup-roster-text"
+                rows="10"
+                spellcheck="false"
+                placeholder="One student per line. Examples:&#10;1, Aarav Sharma&#10;2 - Diya Nair&#10;3: Kabir Patel&#10;24CSE04 Meera Iyer"
+              ></textarea>
+              <p class="field-hint">
+                Supports <code>Roll, Name</code>, <code>Roll - Name</code>, <code>Roll: Name</code>, prefixed codes, or one name per line in order.
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="tab-panel-share"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-btn-share"
+            hidden
+          >
+            <div class="field-group">
+              <label for="share-link-preview">Shareable institution &amp; class setup link</label>
+              <div class="share-link-row">
+                <input id="share-link-preview" type="text" readonly aria-label="Shareable setup URL" />
+                <button id="copy-share-link-btn" class="primary-button btn-sm" type="button">
+                  Copy link
+                </button>
+              </div>
+              <p class="field-hint">
+                Shares your branding and active class configuration via <code>?cfg=...</code> without including personal attendance history.
+              </p>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="field-group">
+              <span class="field-label">Full JSON backup</span>
+              <div class="backup-action-row">
+                <button id="download-backup-btn" class="secondary-button" type="button">
+                  Download JSON Backup
+                </button>
+              </div>
+              <p class="field-hint">
+                Downloads all presets, institution settings, and saved attendance history as a portable JSON file.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="restore-json-input">Paste JSON to restore</label>
+              <textarea
+                id="restore-json-input"
+                rows="6"
+                spellcheck="false"
+                placeholder="Paste exported UniRoll JSON backup here..."
+              ></textarea>
+              <div class="backup-restore-actions">
+                <button id="restore-backup-btn" class="primary-button btn-sm" type="button">
+                  Restore Backup
+                </button>
+              </div>
+              <p id="share-backup-feedback" class="input-feedback" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="modal-footer">
+          <p class="modal-footer-note">Saved automatically in your browser.</p>
+          <button id="setup-done-btn" class="primary-button" type="button">Done</button>
+        </footer>
+      </div>
+    </div>
+
+    <div
+      id="history-modal"
+      class="modal-backdrop modal-backdrop-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="history-modal-title"
+      hidden
+    >
+      <div class="drawer-dialog" role="document">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Saved logs</p>
+            <h2 id="history-modal-title">Attendance History</h2>
+          </div>
+          <button
+            id="close-history-btn"
+            class="modal-close-btn"
+            type="button"
+            aria-label="Close history drawer"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="history-filters">
+          <label class="sr-only" for="history-search">Search saved attendance records</label>
+          <input
+            id="history-search"
+            type="search"
+            placeholder="Filter by section, subject, faculty, notes..."
+          />
+          <div class="history-date-row">
+            <label class="sr-only" for="history-date-filter">Filter by date</label>
+            <input id="history-date-filter" type="date" aria-label="Filter history by date" />
+            <button id="history-clear-filter-btn" class="secondary-button btn-sm" type="button">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-body">
+          <div id="history-list" class="history-list"></div>
+          <p id="history-empty" class="history-empty" hidden>
+            No saved attendance records match your filter yet. Use <strong>Save Entry</strong> to log a register.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sw-update-toast" class="sw-update-toast" role="status" aria-live="polite" hidden>
+      <span>A newer version of UniRoll is ready.</span>
+      <div class="sw-update-actions">
+        <button id="sw-update-btn" class="primary-button btn-sm" type="button">Update</button>
+        <button id="sw-dismiss-btn" class="secondary-button btn-sm" type="button">Later</button>
+      </div>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
