@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uniroll-pwa-v3';
+const CACHE_NAME = 'uniroll-pwa-v4';
 
 const PRECACHE_ASSETS = [
   './',

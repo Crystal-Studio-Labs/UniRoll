@@ -26,7 +26,7 @@ flowchart TD
     App --> Export["js/export.js — PNG, PDF, Web Share, CSV, Text & Print"]
     App --> PWA["js/pwa.js — Service Worker, Install Prompt & Offline Status"]
     Vendor["vendor/ (html2canvas + jsPDF) & assets/fonts/"] --> Export
-    SW["sw.js (uniroll-pwa-v3) + manifest.webmanifest"] --> PWA
+    SW["sw.js (uniroll-pwa-v4) + manifest.webmanifest"] --> PWA
 ```
 
 ---
@@ -51,7 +51,7 @@ Every module under `js/` uses a standard UMD wrapper attaching APIs onto `global
 - Automatically migrates prior `rollcall_register_v2` and legacy `rollcall-register-entry` entries when `uniroll_register_v2` is absent, and catches `QuotaExceededError` safely.
 
 ### E. Offline-First PWA & Mobile Capture (`sw.js`, `js/export.js`)
-- `sw.js` (`uniroll-pwa-v3`) precaches all 22 core app shell, `vendor/`, `assets/fonts/`, and `assets/icons/` files, serving same-origin assets cache-first while leaving cross-origin logo requests untouched.
+- `sw.js` (`uniroll-pwa-v4`) precaches all 22 core app shell, `vendor/`, `assets/fonts/`, and `assets/icons/` files, serving same-origin assets cache-first while leaving cross-origin logo requests untouched.
 - On mobile (`<= 860px`), when the `Mark Entry` tab hides `.register-area`, `captureRegisterCanvas` temporarily mounts the card offscreen at `760px` width during PNG/PDF/Share capture and restores inline styles inside `finally`.
 
 ---

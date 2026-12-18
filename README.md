@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://uniroll-csl.netlify.app/">
+<a href="https://uniroll.vercel.app/">
   <img src="assets/icons/icon.svg" alt="UniRoll Logo" width="96" height="96" />
 </a>
 
@@ -10,7 +10,7 @@
 Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with **InkMD-Inspired Studio UI**, **Link-Only Institution Branding**, **White / Black / Auto Themes**, **Offline PNG/PDF/CSV Export**, and **Responsive Mobile Bottom Navigation**.
 
 <p>
-  <a href="https://uniroll-csl.netlify.app/">🌐 Launch Web App</a> •
+  <a href="https://uniroll.vercel.app/">🌐 Launch Web App</a> •
   <a href="https://github.com/Crystal-Studio-Labs/UniRoll/releases">📦 Releases</a> •
   <a href="#-preview-gallery">🖼️ Gallery</a> •
   <a href="#-key-capabilities">✨ Features</a> •
@@ -26,10 +26,10 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 [![JavaScript](https://img.shields.io/badge/JavaScript-Zero%20Build%20UMD-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](js/app.js)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20First-176b5a?style=for-the-badge&logo=pwa&logoColor=white)](manifest.webmanifest)
 [![Node Test](https://img.shields.io/badge/Tests-23%2F23%20Passing-339933?style=for-the-badge&logo=node.js&logoColor=white)](tests/parser.test.js)
-[![Netlify](https://img.shields.io/badge/Hosted%20On-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://uniroll-csl.netlify.app/)
+[![Vercel](https://img.shields.io/badge/Hosted%20On-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://uniroll.vercel.app/)
 
 <!-- Project Health & Release Metadata -->
-[![Live Demo](https://img.shields.io/badge/Live%20Web%20App-uniroll--csl.netlify.app-ea580c?style=for-the-badge&logo=netlify&logoColor=white)](https://uniroll-csl.netlify.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Web%20App-uniroll.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white)](https://uniroll.vercel.app/)
 [![Release](https://img.shields.io/github/v/release/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=ea580c&logo=github)](https://github.com/Crystal-Studio-Labs/UniRoll/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-176b5a?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=FFD700&logo=star)](https://github.com/Crystal-Studio-Labs/UniRoll/stargazers)
@@ -118,7 +118,7 @@ flowchart TD
     App --> Export["js/export.js — PNG, PDF, Share, CSV, Summary & Print"]
     App --> PWA["js/pwa.js — Service Worker, Install Prompt & Offline State"]
     Local["vendor/ + assets/fonts/ + assets/icons/"] --> Export
-    SW["sw.js (uniroll-pwa-v3) + manifest.webmanifest"] --> PWA
+    SW["sw.js (uniroll-pwa-v4) + manifest.webmanifest"] --> PWA
 ```
 
 Read the complete subsystem breakdown in [ARCHITECTURE.md](ARCHITECTURE.md) and threat model in [SECURITY.md](SECURITY.md).
@@ -144,10 +144,10 @@ node --test tests/*.test.js
 for f in js/*.js sw.js; do node --check "$f"; done
 ```
 
-### Deploy to Netlify or Vercel
+### Deploy to Vercel or Netlify
 
-- **Netlify (Primary Production Host)**: Live at [uniroll-csl.netlify.app](https://uniroll-csl.netlify.app/) via [netlify.toml](netlify.toml) (`publish = "."`, security headers, `no-cache` on `/sw.js`, and `/llms.txt` / `/manifest.webmanifest` content-types).
-- **Vercel Static**: Import `Crystal-Studio-Labs/UniRoll` with Framework Preset **Other**; [vercel.json](vercel.json) configures `cleanUrls`, security headers, and Service Worker caching rules.
+- **Vercel (Primary Production Host)**: Live at [uniroll.vercel.app](https://uniroll.vercel.app/) via [vercel.json](vercel.json) (Framework Preset **Other**, `cleanUrls: false` for direct `/index.html` Service Worker precaching, security headers, `no-cache` on `/sw.js`, and `/manifest.webmanifest` content-type).
+- **Netlify (Optional Secondary Config)**: [netlify.toml](netlify.toml) (`publish = "."`) is preserved for optional static hosting or forks. *(Note: Netlify's free plan injects a bottom-corner HUD pill that can overlap mobile bottom navigation unless disabled or hosted on Vercel.)*
 
 ---
 
@@ -158,11 +158,11 @@ UniRoll/
 ├── index.html                        # App shell, setup/About modals, sheets & mobile nav
 ├── styles.css                        # White/Black themes, bottom nav & @media print
 ├── manifest.webmanifest              # Standalone PWA manifest & app shortcuts
-├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v3)
-├── netlify.toml                      # Netlify static publish, security & PWA headers
-├── vercel.json                       # Vercel static routing, manifest MIME & security headers
+├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v4)
+├── vercel.json                       # Vercel primary static routing, manifest MIME & security headers
+├── netlify.toml                      # Optional Netlify static publish, security & PWA headers
 ├── robots.txt                        # Search & AI crawler directives (SEO / AEO / GEO)
-├── sitemap.xml                       # XML sitemap for https://uniroll-csl.netlify.app/
+├── sitemap.xml                       # XML sitemap for https://uniroll.vercel.app/
 ├── llms.txt                          # Machine-readable AI discovery spec
 ├── js/
 │   ├── app.js                        # Studio UI controller, Ctrl+K Command Palette & interactive grid
@@ -211,6 +211,6 @@ UniRoll/
     <a href="SECURITY.md">Security Policy</a> •
     <a href="CHANGELOG.md">Changelog</a> •
     <a href="https://github.com/Crystal-Studio-Labs/UniRoll/releases">Releases</a> •
-    <a href="https://uniroll-csl.netlify.app/">Live Web App</a>
+    <a href="https://uniroll.vercel.app/">Live Web App</a>
   </p>
 </div>
