@@ -26,6 +26,8 @@
     topbarLogo: $('topbar-logo'),
     topbarInstitution: $('topbar-institution'),
     topbarDepartment: $('topbar-department'),
+    topbarSectionTag: $('topbar-section-tag'),
+    topbarQuickStats: $('topbar-quick-stats'),
     offlineBadge: $('offline-badge'),
     presetSelect: $('preset-select'),
     historyButton: $('history-button'),
@@ -33,6 +35,15 @@
     setupButton: $('setup-button'),
     themeButton: $('theme-button'),
     themeLabel: $('theme-label'),
+    paletteButton: $('palette-button'),
+    exportMenuBtn: $('export-menu-btn'),
+    exportDropdown: $('export-dropdown'),
+    menuPngBtn: $('menu-png-btn'),
+    menuPdfBtn: $('menu-pdf-btn'),
+    menuShareBtn: $('menu-share-btn'),
+    menuCopyBtn: $('menu-copy-btn'),
+    menuCsvBtn: $('menu-csv-btn'),
+    menuPrintBtn: $('menu-print-btn'),
     installButton: $('install-button'),
 
     // Banners & Mobile Bar
@@ -166,7 +177,14 @@
     historyList: $('history-list'),
     historyEmpty: $('history-empty'),
 
-    // SW Toast & Toast Region
+    // Command Palette
+    commandPaletteModal: $('command-palette-modal'),
+    paletteInput: $('palette-input'),
+    paletteList: $('palette-list'),
+    closePaletteBtn: $('close-palette-btn'),
+
+    // Footer & Toasts
+    footerStatus: $('footer-status'),
     swUpdateToast: $('sw-update-toast'),
     swUpdateBtn: $('sw-update-btn'),
     swDismissBtn: $('sw-dismiss-btn'),
@@ -266,10 +284,27 @@
     }
   }
 
+  const THEME_ORDER = ['auto', 'paper', 'midnight', 'nordic', 'obsidian', 'forest', 'tokyo'];
+  const THEME_LABELS = {
+    auto: 'Auto',
+    paper: 'Paper',
+    light: 'Paper',
+    midnight: 'Midnight',
+    dark: 'Midnight',
+    nordic: 'Nordic',
+    obsidian: 'Obsidian',
+    forest: 'Forest',
+    tokyo: 'Tokyo',
+  };
+
+  function normalizeThemeChoice(theme) {
+    if (theme === 'light') return 'paper';
+    if (theme === 'dark') return 'midnight';
+    return THEME_ORDER.includes(theme) ? theme : 'auto';
+  }
+
   function formatThemeLabel(theme) {
-    if (theme === 'light') return 'Light';
-    if (theme === 'dark') return 'Dark';
-    return 'Auto';
+    return THEME_LABELS[theme] || 'Auto';
   }
 
   function applyBrandingUI() {
@@ -286,7 +321,6 @@
     els.cardDepartment.textContent = dept;
     els.cardDepartment.hidden = !dept;
     els.themeLabel.textContent = formatThemeLabel(state.branding.theme);
-    els.workspaceEyebrow.textContent = dept || 'Daily attendance';
 
     renderAccentSwatches();
     refreshLogo();
@@ -440,6 +474,9 @@
     // Card header & metadata
     const sectionLabel = (preset.section || '').trim();
     els.registerSection.textContent = sectionLabel ? `Section ${sectionLabel}` : preset.name;
+    if (els.topbarSectionTag) {
+      els.topbarSectionTag.textContent = sectionLabel ? `SEC ${sectionLabel}` : (preset.name || 'CLASS');
+    }
     els.registerDate.textContent = parser.formatDisplayDate(dateVal);
     updateMetaChip(els.cardSubjectWrap, els.cardSubject, preset.subject);
     updateMetaChip(els.cardFacultyWrap, els.cardFaculty, preset.faculty);
@@ -461,6 +498,13 @@
     els.totalCount.textContent = String(lastParsed.totalCount);
     els.percentage.textContent = `${lastParsed.percentage}%`;
     els.mobileQuickStats.textContent = `${lastParsed.presentCount} / ${lastParsed.totalCount} · ${lastParsed.percentage}%`;
+    if (els.topbarQuickStats) {
+      els.topbarQuickStats.textContent = `${lastParsed.presentCount}/${lastParsed.totalCount} · ${lastParsed.percentage}%`;
+    }
+    if (els.footerStatus) {
+      const modeText = mode === 'absent' ? 'Absent Mode' : 'Present Mode';
+      els.footerStatus.textContent = `${lastParsed.totalCount} Active Rolls · ${modeText} · Local-First`;
+    }
 
     // Grouping & Grid
     const groupSize = effectiveGroupSize(preset.groupSize, lastRoster.length);
@@ -724,9 +768,9 @@
     els.setupInstitution.value = b.institutionName || '';
     els.setupDepartment.value = b.department || '';
     els.setupLogoUrl.value = b.logoUrl || '';
-    els.setupTheme.value = b.theme || 'auto';
-    els.setupAccentColor.value = b.accentColor || '#176b5a';
-    els.setupAccentHex.value = b.accentColor || '#176b5a';
+    els.setupTheme.value = normalizeThemeChoice(b.theme || 'auto');
+    els.setupAccentColor.value = b.accentColor || '#ea580c';
+    els.setupAccentHex.value = b.accentColor || '#ea580c';
     els.setupExportLightCard.checked = Boolean(b.exportLightCard);
     renderAccentSwatches();
 
@@ -1022,7 +1066,152 @@
     lastFocusedEl = null;
   }
 
+  let paletteFiltered = [];
+  let paletteSelectedIdx = 0;
+
+  function closeExportDropdown() {
+    if (!els.exportDropdown || els.exportDropdown.hidden) return;
+    els.exportDropdown.hidden = true;
+    if (els.exportMenuBtn) {
+      els.exportMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function setStudioTheme(nextTheme) {
+    state.branding = config.sanitizeBranding({ ...state.branding, theme: nextTheme });
+    if (els.setupTheme) {
+      els.setupTheme.value = normalizeThemeChoice(nextTheme);
+    }
+    persistState();
+    applyBrandingUI();
+  }
+
+  function getPaletteCommands() {
+    return [
+      { id: 'save-entry', category: 'Register', label: 'Save Current Attendance to History', run: handleSaveEntry },
+      {
+        id: 'toggle-mode',
+        category: 'Entry',
+        label: state.draft.mode === 'absent' ? 'Switch Mode: Mark Present' : 'Switch Mode: Mark Absent',
+        run: () => {
+          const nextMode = state.draft.mode === 'absent' ? 'present' : 'absent';
+          state.draft.mode = nextMode;
+          syncModeButtons(nextMode);
+          renderRegister();
+        },
+      },
+      { id: 'all-present', category: 'Entry', label: 'Mark All Active Rolls Present', run: () => els.allPresentBtn.click() },
+      { id: 'clear-entry', category: 'Entry', label: 'Clear Roll Input', run: () => els.clearButton.click() },
+      { id: 'export-png', category: 'Export', label: 'Download Register as PNG (.png)', run: handleExportPng },
+      { id: 'export-pdf', category: 'Export', label: 'Export Register as A4 PDF (.pdf)', run: handleExportPdf },
+      { id: 'export-share', category: 'Export', label: 'Share Register Card', run: handleShare },
+      { id: 'export-copy', category: 'Export', label: 'Copy WhatsApp / Summary Text', run: handleCopyText },
+      { id: 'export-csv', category: 'Export', label: 'Export Roster as CSV (.csv)', run: handleExportCsv },
+      { id: 'export-print', category: 'Export', label: 'Print / Save Sheet as PDF', run: handlePrint },
+      {
+        id: 'open-setup',
+        category: 'Studio',
+        label: 'Open Institution Setup & Logo Branding',
+        run: () => {
+          populateSetupFields();
+          openModal(els.setupModal, els.tabBtns[0]);
+        },
+      },
+      {
+        id: 'open-history',
+        category: 'Studio',
+        label: 'Open Attendance History Drawer',
+        run: () => {
+          renderHistoryList();
+          openModal(els.historyModal, els.historySearch);
+        },
+      },
+      { id: 'theme-auto', category: 'Theme', label: 'Theme: Auto (Follow System)', run: () => setStudioTheme('auto') },
+      { id: 'theme-paper', category: 'Theme', label: 'Theme: Paper Light', run: () => setStudioTheme('paper') },
+      { id: 'theme-midnight', category: 'Theme', label: 'Theme: Midnight Dark', run: () => setStudioTheme('midnight') },
+      { id: 'theme-nordic', category: 'Theme', label: 'Theme: Nordic Slate', run: () => setStudioTheme('nordic') },
+      { id: 'theme-obsidian', category: 'Theme', label: 'Theme: Obsidian AMOLED', run: () => setStudioTheme('obsidian') },
+      { id: 'theme-forest', category: 'Theme', label: 'Theme: Forest Pine', run: () => setStudioTheme('forest') },
+      { id: 'theme-tokyo', category: 'Theme', label: 'Theme: Tokyo Dusk', run: () => setStudioTheme('tokyo') },
+    ];
+  }
+
+  function renderPaletteItems() {
+    if (!els.paletteList) return;
+    const query = (els.paletteInput ? els.paletteInput.value : '').trim().toLowerCase();
+    const commands = getPaletteCommands();
+    paletteFiltered = query
+      ? commands.filter((c) => `${c.category} ${c.label}`.toLowerCase().includes(query))
+      : commands;
+    if (paletteSelectedIdx >= paletteFiltered.length) {
+      paletteSelectedIdx = Math.max(0, paletteFiltered.length - 1);
+    }
+
+    els.paletteList.innerHTML = '';
+    if (!paletteFiltered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'palette-empty';
+      empty.textContent = 'No matching commands.';
+      els.paletteList.appendChild(empty);
+      return;
+    }
+
+    paletteFiltered.forEach((cmd, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `palette-item${idx === paletteSelectedIdx ? ' is-selected' : ''}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === paletteSelectedIdx ? 'true' : 'false');
+      btn.dataset.paletteIdx = String(idx);
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = cmd.label;
+
+      const catSpan = document.createElement('span');
+      catSpan.className = 'palette-item-cat';
+      catSpan.textContent = cmd.category;
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(catSpan);
+      els.paletteList.appendChild(btn);
+    });
+  }
+
+  function openCommandPalette() {
+    if (!els.commandPaletteModal) return;
+    closeExportDropdown();
+    if (els.paletteInput) els.paletteInput.value = '';
+    paletteSelectedIdx = 0;
+    renderPaletteItems();
+    openModal(els.commandPaletteModal, els.paletteInput);
+  }
+
+  function runPaletteCommand(idx) {
+    const cmd = paletteFiltered[idx];
+    if (!cmd) return;
+    closeModal(els.commandPaletteModal);
+    cmd.run();
+  }
+
   function handleGlobalKeydown(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (activeModalEl === els.commandPaletteModal) {
+        closeModal(els.commandPaletteModal);
+      } else {
+        openCommandPalette();
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      handleSaveEntry();
+      return;
+    }
+    if (e.key === 'Escape' && els.exportDropdown && !els.exportDropdown.hidden) {
+      closeExportDropdown();
+      return;
+    }
     if (!activeModalEl) return;
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -1114,13 +1303,65 @@
     });
 
     els.themeButton.addEventListener('click', () => {
-      const order = ['auto', 'light', 'dark'];
-      const next = order[(order.indexOf(state.branding.theme) + 1) % order.length];
-      state.branding = config.sanitizeBranding({ ...state.branding, theme: next });
-      els.setupTheme.value = next;
-      persistState();
-      applyBrandingUI();
+      const current = normalizeThemeChoice(state.branding.theme);
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+      setStudioTheme(next);
     });
+
+    if (els.paletteButton) {
+      els.paletteButton.addEventListener('click', openCommandPalette);
+    }
+
+    if (els.exportMenuBtn && els.exportDropdown) {
+      els.exportMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = els.exportDropdown.hidden;
+        els.exportDropdown.hidden = !nextOpen;
+        els.exportMenuBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.export-menu-wrap')) {
+          closeExportDropdown();
+        }
+      });
+      if (els.menuPngBtn) els.menuPngBtn.addEventListener('click', () => { closeExportDropdown(); handleExportPng(); });
+      if (els.menuPdfBtn) els.menuPdfBtn.addEventListener('click', () => { closeExportDropdown(); handleExportPdf(); });
+      if (els.menuShareBtn) els.menuShareBtn.addEventListener('click', () => { closeExportDropdown(); handleShare(); });
+      if (els.menuCopyBtn) els.menuCopyBtn.addEventListener('click', () => { closeExportDropdown(); handleCopyText(); });
+      if (els.menuCsvBtn) els.menuCsvBtn.addEventListener('click', () => { closeExportDropdown(); handleExportCsv(); });
+      if (els.menuPrintBtn) els.menuPrintBtn.addEventListener('click', () => { closeExportDropdown(); handlePrint(); });
+    }
+
+    if (els.commandPaletteModal) {
+      els.closePaletteBtn.addEventListener('click', () => closeModal(els.commandPaletteModal));
+      els.commandPaletteModal.addEventListener('click', (e) => {
+        if (e.target === els.commandPaletteModal) closeModal(els.commandPaletteModal);
+      });
+      els.paletteInput.addEventListener('input', () => {
+        paletteSelectedIdx = 0;
+        renderPaletteItems();
+      });
+      els.paletteInput.addEventListener('keydown', (e) => {
+        if (!paletteFiltered.length) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          paletteSelectedIdx = (paletteSelectedIdx + 1) % paletteFiltered.length;
+          renderPaletteItems();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          paletteSelectedIdx = (paletteSelectedIdx - 1 + paletteFiltered.length) % paletteFiltered.length;
+          renderPaletteItems();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          runPaletteCommand(paletteSelectedIdx);
+        }
+      });
+      els.paletteList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-palette-idx]');
+        if (!btn) return;
+        runPaletteCommand(Number(btn.dataset.paletteIdx));
+      });
+    }
 
     els.setupButton.addEventListener('click', () => {
       populateSetupFields();

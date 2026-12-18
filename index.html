@@ -1,21 +1,137 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="paper" data-color-scheme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#173b38" />
+    <meta name="theme-color" content="#f8fafc" />
+
+    <!-- Primary SEO -->
+    <title>UniRoll — Universal Attendance Register PWA | Crystal Studio Labs</title>
+    <meta name="title" content="UniRoll — Universal Attendance Register PWA | Crystal Studio Labs" />
     <meta
       name="description"
-      content="UniRoll by Crystal Studio Labs — Universal offline-first attendance register PWA. Mark present or absent roll numbers, customize institution branding via link, save history, and export PNG, PDF, CSV, or print sheets offline."
+      content="Mark, manage, and export attendance registers anywhere. UniRoll is a free, zero-build, offline-first attendance PWA with link-only college logo branding, flexible roll ranges, Present/Absent mode, daily history, and PNG/PDF/CSV/Print exports."
     />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>UniRoll — Universal Attendance Register</title>
+    <meta
+      name="keywords"
+      content="UniRoll, universal attendance register, offline attendance PWA, college attendance generator, roll number register, attendance PNG PDF export, link-only college logo, Crystal Studio Labs"
+    />
+    <meta name="author" content="Crystal Studio Labs (Shuvransu Sekhar Sahoo)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://uniroll-csl.netlify.app/" />
+
+    <!-- Icons & PWA -->
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png" />
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UniRoll by Crystal Studio Labs" />
+    <meta property="og:url" content="https://uniroll-csl.netlify.app/" />
+    <meta property="og:title" content="UniRoll — Universal Attendance Register PWA" />
+    <meta
+      property="og:description"
+      content="Free offline-first attendance register for any college or class. Paste a college logo link, enter rolls or ranges, toggle P/A interactively, save daily history, and export crisp PNG, PDF, CSV, or Print sheets."
+    />
+    <meta property="og:image" content="https://uniroll-csl.netlify.app/assets/social/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UniRoll Universal Attendance Register Preview Card" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://uniroll-csl.netlify.app/" />
+    <meta name="twitter:title" content="UniRoll — Universal Attendance Register PWA" />
+    <meta
+      name="twitter:description"
+      content="Universal offline-first attendance register with link-only college logo branding, flexible roll ranges, 6 studio themes, and PNG/PDF/CSV/Print exports."
+    />
+    <meta name="twitter:image" content="https://uniroll-csl.netlify.app/assets/social/og-image.png" />
+    <meta name="twitter:image:alt" content="UniRoll Universal Attendance Register Preview Card" />
+
+    <!-- GEO & AEO Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "UniRoll",
+            "applicationCategory": "EducationalApplication",
+            "applicationSubCategory": "Attendance Register & Classroom Utility",
+            "operatingSystem": "Web, Linux, Windows, macOS, Android, iOS",
+            "url": "https://uniroll-csl.netlify.app/",
+            "downloadUrl": "https://github.com/Crystal-Studio-Labs/UniRoll",
+            "softwareVersion": "1.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "Crystal Studio Labs",
+              "url": "https://github.com/Crystal-Studio-Labs"
+            },
+            "featureList": [
+              "Link-only institution logo URL branding with automatic CORS SVG monogram fallback",
+              "Flexible start/end roll ranges up to 500 students with prefixes, zero-padding, and excluded rolls",
+              "Dual entry modes: Mark Present or Mark Absent with range syntax (1-10) and click-to-toggle tiles",
+              "Optional student name roster mapping and multi-class presets",
+              "Local-first daily attendance history log and JSON backup/restore",
+              "Shareable institution and class setup URLs (?cfg=...)",
+              "6 studio color themes (Paper Light, Midnight Dark, Nordic Slate, Obsidian AMOLED, Forest Pine, Tokyo Dusk)",
+              "Offline-first PWA exporting PNG, A4 PDF, Web Share, WhatsApp summary text, UTF-8 CSV, and Print sheets"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is UniRoll?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UniRoll is a free, zero-build, offline-first Universal Attendance Register Progressive Web App built by Crystal Studio Labs. Any school, college, or instructor can customize institution branding via link, configure custom roll number ranges, mark present or absent rolls, save daily history, and export PNG, PDF, CSV, or print sheets."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does UniRoll handle college logos without file uploads?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UniRoll strictly accepts public http:// or https:// image URLs with zero file uploads. It displays the linked logo live in the app and probes CORS permissions automatically: CORS-enabled logos appear in PNG/PDF downloads, while CORS-restricted hosts smoothly fall back to a crisp institution monogram on canvas capture and still render in Browser Print."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can UniRoll work offline on phones and laptops?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. UniRoll is an installable PWA whose Service Worker precaches the complete app shell, local fonts, icons, html2canvas, and jsPDF so attendance entry and PNG/PDF/CSV exports work 100% offline with zero external CDN requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I mark absent roll numbers instead of typing every present student?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Toggle between Mark Present and Mark Absent at the top of the Entry pane, or click any roll tile directly inside the live Register Output to flip its P/A status."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="stylesheet" href="./assets/fonts/fonts.css" />
     <link rel="stylesheet" href="./styles.css" />
     <script defer src="./vendor/html2canvas.min.js"></script>
@@ -31,110 +147,134 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <div class="topbar-inner">
+        <div class="topbar-left">
           <div class="brand" aria-label="Institution and application identity">
             <div class="brand-logo-wrap">
               <img id="topbar-logo" class="brand-logo" alt="Institution logo" />
             </div>
             <div class="brand-text">
-              <strong id="topbar-institution" class="brand-title">UniRoll</strong>
+              <div class="brand-title-row">
+                <strong id="topbar-institution" class="brand-title">UniRoll</strong>
+                <span class="version-chip">v1.0</span>
+              </div>
               <span id="topbar-department" class="brand-subtitle">Daily Attendance</span>
             </div>
           </div>
 
-          <nav class="topbar-actions" aria-label="Register controls">
-            <span id="offline-badge" class="status-pill offline-pill" hidden>Offline</span>
+          <div class="topbar-file-pill" title="Active class preset">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
             <label class="sr-only" for="preset-select">Active class preset</label>
             <select id="preset-select" class="topbar-select" aria-label="Active class preset"></select>
-            <button id="history-button" class="topbar-btn" type="button">
-              History
-              <span id="history-count-badge" class="count-badge" hidden>0</span>
-            </button>
-            <button id="setup-button" class="topbar-btn" type="button">Setup</button>
-            <button id="theme-button" class="topbar-btn" type="button" aria-label="Cycle theme mode">
-              Theme: <span id="theme-label">Auto</span>
-            </button>
-            <button id="install-button" class="topbar-btn topbar-btn-accent" type="button" hidden>
-              Install
-            </button>
-          </nav>
+            <span id="topbar-section-tag" class="pill-ext">SEC C</span>
+          </div>
         </div>
+
+        <nav class="topbar-actions" aria-label="Studio controls">
+          <span id="offline-badge" class="status-pill offline-pill" hidden>Offline</span>
+          <span id="topbar-quick-stats" class="topbar-stats" aria-live="polite">0/52 &middot; 0%</span>
+
+          <button id="install-button" class="topbar-btn topbar-btn-outline" type="button" hidden>
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+            <span>Install</span>
+          </button>
+
+          <button id="history-button" class="topbar-btn" type="button" title="Saved attendance history">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8v4l3 2m6-2a9 9 0 11-3.2-6.9M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+            <span class="btn-label">History</span>
+            <span id="history-count-badge" class="count-badge" hidden>0</span>
+          </button>
+
+          <button id="setup-button" class="topbar-btn" type="button" title="Institution branding &amp; class setup">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2" fill="none" />
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+            <span class="btn-label">Setup</span>
+          </button>
+
+          <button id="theme-button" class="topbar-btn" type="button" aria-label="Cycle studio color theme" title="Switch color palette">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 000 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0021 11.8C21 6.9 17 3 12 3z" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span id="theme-label" class="btn-label">Auto</span>
+          </button>
+
+          <button id="palette-button" class="topbar-btn topbar-btn-kbd" type="button" title="Command Palette (Ctrl+K)">
+            <span class="kbd-accent">⌘</span>
+            <span class="kbd-mono">Ctrl+K</span>
+          </button>
+
+          <div class="export-menu-wrap">
+            <button
+              id="export-menu-btn"
+              class="topbar-btn topbar-btn-accent"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span>EXPORT</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="export-dropdown" class="export-dropdown" role="menu" hidden>
+              <button id="menu-png-btn" class="dropdown-item" type="button" role="menuitem">Download PNG Image (.png)</button>
+              <button id="menu-pdf-btn" class="dropdown-item" type="button" role="menuitem">Export A4 PDF (.pdf)</button>
+              <button id="menu-share-btn" class="dropdown-item" type="button" role="menuitem">Share Register Card</button>
+              <button id="menu-copy-btn" class="dropdown-item" type="button" role="menuitem">Copy Summary Text</button>
+              <button id="menu-csv-btn" class="dropdown-item" type="button" role="menuitem">Export Roster CSV (.csv)</button>
+              <button id="menu-print-btn" class="dropdown-item" type="button" role="menuitem">Print / Save as PDF</button>
+            </div>
+          </div>
+        </nav>
       </header>
 
-      <main class="workspace" id="main-workspace" data-mobile-view="entry">
-        <section id="share-import-banner" class="notice-banner notice-banner-accent" aria-live="polite" hidden>
-          <div class="notice-banner-content">
-            <strong>Shared setup link</strong>
-            <p id="share-import-summary">A shared institution and class setup was detected in this link.</p>
-          </div>
-          <div class="notice-banner-actions">
-            <button id="apply-share-btn" class="primary-button btn-sm" type="button">Apply setup</button>
-            <button id="dismiss-share-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
-          </div>
-        </section>
-
-        <section id="ios-install-banner" class="notice-banner" aria-live="polite" hidden>
-          <div class="notice-banner-content">
-            <strong>Install on iPhone or iPad</strong>
-            <p>Tap Safari&rsquo;s Share button and choose <strong>Add to Home Screen</strong> for offline access.</p>
-          </div>
-          <div class="notice-banner-actions">
-            <button id="dismiss-ios-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
-          </div>
-        </section>
-
-        <div class="page-intro">
-          <div>
-            <p class="eyebrow" id="workspace-eyebrow">Daily attendance</p>
-            <h1 id="page-title">Mark the register in seconds.</h1>
-          </div>
-          <div class="legend" aria-label="Attendance legend">
-            <span><i class="dot present-dot" aria-hidden="true"></i> Present</span>
-            <span><i class="dot absent-dot" aria-hidden="true"></i> Absent</span>
-          </div>
+      <section id="share-import-banner" class="notice-banner notice-banner-accent" aria-live="polite" hidden>
+        <div class="notice-banner-content">
+          <span class="banner-tag">SHARED SETUP</span>
+          <p id="share-import-summary">A shared institution and class setup was detected in this link.</p>
         </div>
+        <div class="notice-banner-actions">
+          <button id="apply-share-btn" class="primary-button btn-sm" type="button">Apply setup</button>
+          <button id="dismiss-share-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
+        </div>
+      </section>
 
+      <section id="ios-install-banner" class="notice-banner" aria-live="polite" hidden>
+        <div class="notice-banner-content">
+          <span class="banner-tag">PWA INSTALL</span>
+          <p>Tap Safari&rsquo;s Share button and choose <strong>Add to Home Screen</strong> for offline access.</p>
+        </div>
+        <div class="notice-banner-actions">
+          <button id="dismiss-ios-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
+        </div>
+      </section>
+
+      <main class="workspace" id="main-workspace" data-mobile-view="entry">
         <div id="mobile-view-bar" class="mobile-view-bar" aria-label="Mobile view switcher">
           <div class="segmented-control" role="group" aria-label="Switch workspace panel">
             <button id="mobile-tab-entry" class="seg-btn is-active" type="button" aria-pressed="true">
               Mark Entry
             </button>
             <button id="mobile-tab-register" class="seg-btn" type="button" aria-pressed="false">
-              Register Card
+              Register Output
             </button>
           </div>
           <div id="mobile-quick-stats" class="quick-stats-pill" aria-live="polite">0 / 52 &middot; 0%</div>
         </div>
 
-        <div class="content-grid">
+        <div class="studio-split">
           <aside class="entry-panel" id="entry-panel" aria-label="Attendance entry">
-            <div class="field-group">
-              <label for="date">Date</label>
-              <input id="date" type="date" />
-            </div>
-
-            <div class="quick-meta-grid" aria-label="Quick class details">
-              <div class="field-group field-compact">
-                <label for="quick-section">Section</label>
-                <input id="quick-section" type="text" maxlength="24" placeholder="e.g. C" />
-              </div>
-              <div class="field-group field-compact">
-                <label for="quick-period">Period</label>
-                <input id="quick-period" type="text" maxlength="32" placeholder="e.g. 09:00 AM" />
-              </div>
-              <div class="field-group field-compact">
-                <label for="quick-subject">Subject</label>
-                <input id="quick-subject" type="text" maxlength="64" placeholder="e.g. Data Structures" />
-              </div>
-              <div class="field-group field-compact">
-                <label for="quick-faculty">Faculty</label>
-                <input id="quick-faculty" type="text" maxlength="64" placeholder="e.g. Prof. Rao" />
-              </div>
-            </div>
-
-            <div class="field-group">
-              <span class="field-label" id="entry-mode-label">Entry mode</span>
-              <div class="segmented-control mode-toggle" role="group" aria-labelledby="entry-mode-label">
+            <div class="pane-header">
+              <span class="pane-title" id="workspace-eyebrow">ATTENDANCE ENTRY (RANGES &amp; ROLLS)</span>
+              <div class="segmented-control mode-toggle" role="group" aria-label="Entry mode">
                 <button
                   id="mode-present-btn"
                   class="seg-btn is-active"
@@ -142,7 +282,7 @@
                   data-mode="present"
                   aria-pressed="true"
                 >
-                  Mark Present
+                  Present
                 </button>
                 <button
                   id="mode-absent-btn"
@@ -151,52 +291,86 @@
                   data-mode="absent"
                   aria-pressed="false"
                 >
-                  Mark Absent
+                  Absent
                 </button>
               </div>
             </div>
 
-            <div class="field-group">
-              <div class="label-row">
-                <label id="roll-input-label" for="roll-input">Present roll numbers</label>
-                <div class="inline-actions">
-                  <button class="text-button" id="all-present-btn" type="button">All present</button>
-                  <button class="text-button" id="sample-button" type="button">Example</button>
+            <div class="pane-scroll entry-body">
+              <div class="quick-meta-grid" aria-label="Session and class details">
+                <div class="field-group field-compact">
+                  <label for="date">Date</label>
+                  <input id="date" type="date" />
+                </div>
+                <div class="field-group field-compact">
+                  <label for="quick-section">Section</label>
+                  <input id="quick-section" type="text" maxlength="24" placeholder="e.g. CSE-A" />
+                </div>
+                <div class="field-group field-compact">
+                  <label for="quick-period">Period</label>
+                  <input id="quick-period" type="text" maxlength="32" placeholder="e.g. 09:30 AM" />
+                </div>
+                <div class="field-group field-compact">
+                  <label for="quick-subject">Subject</label>
+                  <input id="quick-subject" type="text" maxlength="64" placeholder="e.g. Operating Systems" />
                 </div>
               </div>
-              <textarea
-                id="roll-input"
-                rows="8"
-                spellcheck="false"
-                placeholder="Type or paste roll numbers and ranges...&#10;&#10;1-8, 12 15 20"
-              ></textarea>
-              <p class="field-hint" id="roll-range-hint">
-                Spaces, commas, or ranges (1-10) all work. Rolls 1&ndash;52.
-              </p>
-            </div>
 
-            <div class="field-group">
-              <label for="entry-notes">Remarks <span class="label-optional">(optional)</span></label>
-              <input
-                id="entry-notes"
-                type="text"
-                maxlength="160"
-                placeholder="Topic covered, lab batch, or note..."
-              />
-            </div>
+              <div class="quick-meta-grid quick-meta-2">
+                <div class="field-group field-compact">
+                  <label for="quick-faculty">Faculty</label>
+                  <input id="quick-faculty" type="text" maxlength="64" placeholder="e.g. Prof. A. Patnaik" />
+                </div>
+                <div class="field-group field-compact">
+                  <label for="entry-notes">Remarks <span class="label-optional">(optional)</span></label>
+                  <input
+                    id="entry-notes"
+                    type="text"
+                    maxlength="160"
+                    placeholder="Topic or lab batch..."
+                  />
+                </div>
+              </div>
 
-            <div class="entry-actions">
-              <button class="primary-button" id="save-entry-btn" type="button">Save Entry</button>
-              <button class="secondary-button" id="update-button" type="button">Refresh</button>
-              <button class="reset-button" id="clear-button" type="button">Clear</button>
+              <div class="field-group roll-editor-group">
+                <div class="label-row">
+                  <label id="roll-input-label" for="roll-input">Present roll numbers</label>
+                  <div class="inline-actions">
+                    <button class="text-button" id="all-present-btn" type="button">All present</button>
+                    <button class="text-button" id="sample-button" type="button">Example</button>
+                    <button class="text-button text-button-muted" id="clear-button" type="button">Clear</button>
+                  </div>
+                </div>
+                <textarea
+                  id="roll-input"
+                  rows="9"
+                  spellcheck="false"
+                  placeholder="Type or paste roll numbers and ranges...&#10;&#10;1-8, 12 15 20"
+                ></textarea>
+                <p class="field-hint" id="roll-range-hint">
+                  Spaces, commas, or ranges (1-52) work. 52 active rolls.
+                </p>
+              </div>
+
+              <div class="entry-actions">
+                <button class="primary-button" id="save-entry-btn" type="button">Save Entry</button>
+                <button class="secondary-button" id="update-button" type="button">Refresh</button>
+                <div class="legend" aria-label="Attendance legend">
+                  <span><i class="dot present-dot" aria-hidden="true"></i> P</span>
+                  <span><i class="dot absent-dot" aria-hidden="true"></i> A</span>
+                </div>
+              </div>
+              <p class="input-feedback" id="input-feedback" aria-live="polite"></p>
             </div>
-            <p class="input-feedback" id="input-feedback" aria-live="polite"></p>
           </aside>
 
           <section class="register-area" id="register-area" aria-label="Generated attendance register">
-            <div class="register-toolbar">
-              <p class="toolbar-hint">Click any roll tile to toggle <strong>P / A</strong></p>
-              <div class="export-controls" role="group" aria-label="Export and share actions">
+            <div class="pane-header">
+              <div class="pane-title-group">
+                <span class="pane-title">REGISTER OUTPUT</span>
+                <span class="pane-subhint">Click any roll tile to toggle <strong>P / A</strong></span>
+              </div>
+              <div class="export-controls" role="group" aria-label="Quick export actions">
                 <button class="icon-button" id="png-button" type="button" title="Export register as PNG">PNG</button>
                 <button class="icon-button" id="pdf-button" type="button" title="Export register as PDF">PDF</button>
                 <button class="icon-button" id="share-button" type="button" title="Share register">Share</button>
@@ -206,64 +380,71 @@
               </div>
             </div>
 
-            <div id="export-card" class="register-card">
-              <div class="export-heading">
-                <div class="card-institution-row">
-                  <div class="card-brand-left">
-                    <div class="card-logo-wrap">
-                      <img id="card-logo" data-export-logo class="card-logo" alt="Institution logo" />
+            <div class="pane-scroll preview-well">
+              <div id="export-card" class="register-card">
+                <div class="export-heading">
+                  <div class="card-institution-row">
+                    <div class="card-brand-left">
+                      <div class="card-logo-wrap">
+                        <img id="card-logo" data-export-logo class="card-logo" alt="Institution logo" />
+                      </div>
+                      <div class="card-org-text">
+                        <p class="card-institution" id="card-institution">UniRoll</p>
+                        <p class="card-department" id="card-department">Daily Attendance</p>
+                      </div>
                     </div>
-                    <div class="card-org-text">
-                      <p class="card-institution" id="card-institution">UniRoll</p>
-                      <p class="card-department" id="card-department">Daily Attendance</p>
+                    <div class="card-date-block">
+                      <p class="eyebrow" id="register-section">Section C</p>
+                      <h1 id="register-date">Choose a date</h1>
                     </div>
                   </div>
-                  <div class="card-date-block">
-                    <p class="eyebrow" id="register-section">Section C</p>
-                    <h2 id="register-date">Choose a date</h2>
+
+                  <div class="card-meta-strip" id="card-meta-strip">
+                    <span class="meta-chip" id="card-subject-wrap" hidden>
+                      <strong>Subject:</strong> <span id="card-subject"></span>
+                    </span>
+                    <span class="meta-chip" id="card-faculty-wrap" hidden>
+                      <strong>Faculty:</strong> <span id="card-faculty"></span>
+                    </span>
+                    <span class="meta-chip" id="card-period-wrap" hidden>
+                      <strong>Period:</strong> <span id="card-period"></span>
+                    </span>
+                    <span class="meta-chip meta-chip-mode" id="card-mode-label">Marked: Present</span>
                   </div>
                 </div>
 
-                <div class="card-meta-strip" id="card-meta-strip">
-                  <span class="meta-chip" id="card-subject-wrap" hidden>
-                    <strong>Subject:</strong> <span id="card-subject"></span>
-                  </span>
-                  <span class="meta-chip" id="card-faculty-wrap" hidden>
-                    <strong>Faculty:</strong> <span id="card-faculty"></span>
-                  </span>
-                  <span class="meta-chip" id="card-period-wrap" hidden>
-                    <strong>Period:</strong> <span id="card-period"></span>
-                  </span>
-                  <span class="meta-chip meta-chip-mode" id="card-mode-label">Marked: Present</span>
+                <div class="stats-row">
+                  <div><span id="present-count">0</span><small>Present</small></div>
+                  <div><span id="absent-count">52</span><small>Absent</small></div>
+                  <div><span id="total-count">52</span><small>Total</small></div>
+                  <div><span id="percentage">0%</span><small>Attendance</small></div>
                 </div>
+
+                <div class="sequence-label-row">
+                  <span>Roll-wise status</span>
+                  <span id="card-group-label">Groups of 4</span>
+                </div>
+
+                <div class="attendance-grid" id="attendance-grid" aria-live="polite"></div>
+
+                <p class="card-notes-row" id="card-notes-row" hidden>
+                  <strong>Remarks:</strong> <span id="card-notes"></span>
+                </p>
+
+                <p class="register-footnote">
+                  <span>P = Present &nbsp;&middot;&nbsp; A = Absent</span>
+                  <span id="card-preset-footnote">Default Class</span>
+                </p>
               </div>
-
-              <div class="stats-row">
-                <div><span id="present-count">0</span><small>Present</small></div>
-                <div><span id="absent-count">52</span><small>Absent</small></div>
-                <div><span id="total-count">52</span><small>Total</small></div>
-                <div><span id="percentage">0%</span><small>Attendance</small></div>
-              </div>
-
-              <div class="sequence-label-row">
-                <span>Roll-wise status</span>
-                <span id="card-group-label">Groups of 4</span>
-              </div>
-
-              <div class="attendance-grid" id="attendance-grid" aria-live="polite"></div>
-
-              <p class="card-notes-row" id="card-notes-row" hidden>
-                <strong>Remarks:</strong> <span id="card-notes"></span>
-              </p>
-
-              <p class="register-footnote">
-                <span>P = Present &nbsp;&middot;&nbsp; A = Absent</span>
-                <span id="card-preset-footnote">Default Class</span>
-              </p>
             </div>
           </section>
         </div>
       </main>
+
+      <footer class="studio-footer" aria-label="Workspace status bar">
+        <span id="footer-status" class="footer-left">52 Active Rolls &middot; Present Mode &middot; Local-First</span>
+        <span class="footer-right">Crystal Studio Labs &rsaquo; UniRoll</span>
+      </footer>
 
       <div id="mobile-export-bar" class="mobile-export-bar" aria-label="Quick mobile actions">
         <button class="mobile-bar-btn mobile-bar-primary" id="mobile-save-btn" type="button">Save</button>
@@ -274,6 +455,34 @@
       </div>
     </div>
 
+    <!-- Command Palette Modal (Ctrl+K) -->
+    <div
+      id="command-palette-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="palette-title"
+      hidden
+    >
+      <div class="palette-dialog" role="document">
+        <div class="palette-search-row">
+          <span class="palette-icon" aria-hidden="true">⌘</span>
+          <label class="sr-only" id="palette-title" for="palette-input">Command palette</label>
+          <input
+            id="palette-input"
+            type="search"
+            placeholder="Type a command (export, theme, setup, history, mode)..."
+            autocomplete="off"
+          />
+          <button id="close-palette-btn" class="palette-esc-btn" type="button" aria-label="Close command palette">
+            ESC
+          </button>
+        </div>
+        <div id="palette-list" class="palette-list" role="listbox" aria-label="Available commands"></div>
+      </div>
+    </div>
+
+    <!-- Setup & Branding Modal -->
     <div
       id="setup-modal"
       class="modal-backdrop"
@@ -402,23 +611,27 @@
 
             <div class="form-grid-2">
               <div class="field-group">
-                <label for="setup-theme">Appearance theme</label>
+                <label for="setup-theme">Studio color theme</label>
                 <select id="setup-theme">
                   <option value="auto">Auto (follow system)</option>
-                  <option value="light">Editorial Paper Light</option>
-                  <option value="dark">High-Contrast Dark</option>
+                  <option value="paper">Paper Light</option>
+                  <option value="midnight">Midnight Dark</option>
+                  <option value="nordic">Nordic Slate</option>
+                  <option value="obsidian">Obsidian AMOLED</option>
+                  <option value="forest">Forest Pine</option>
+                  <option value="tokyo">Tokyo Dusk</option>
                 </select>
               </div>
               <div class="field-group">
                 <label for="setup-accent-color">Accent color</label>
                 <div class="accent-controls">
-                  <input id="setup-accent-color" type="color" value="#176b5a" aria-label="Custom accent color picker" />
+                  <input id="setup-accent-color" type="color" value="#ea580c" aria-label="Custom accent color picker" />
                   <input
                     id="setup-accent-hex"
                     type="text"
                     maxlength="7"
                     spellcheck="false"
-                    value="#176b5a"
+                    value="#ea580c"
                     aria-label="Accent color hex code"
                   />
                 </div>
@@ -609,6 +822,7 @@
       </div>
     </div>
 
+    <!-- History Drawer -->
     <div
       id="history-modal"
       class="modal-backdrop modal-backdrop-drawer"
