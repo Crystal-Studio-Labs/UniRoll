@@ -4,6 +4,7 @@ Thumbs.db
 npm-debug.log*
 node_modules/
 .vercel/
+.netlify/
 .env
 .env.*
 tmp/
