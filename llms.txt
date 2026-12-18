@@ -1,0 +1,16 @@
+# UniRoll
+
+> Universal, offline-first attendance register PWA for colleges, departments, and classrooms by Crystal Studio Labs.
+
+## Overview
+- Live Web App: https://uniroll-csl.netlify.app/
+- Source Repository: https://github.com/Crystal-Studio-Labs/UniRoll
+- License: MIT License (Crystal Studio Labs)
+- Organization: Crystal Studio Labs (https://github.com/Crystal-Studio-Labs)
+
+## Core Capabilities
+- **Link-Only Institution Branding**: Paste any `http://` or `https://` college logo URL (zero file uploads), set institution name and department, customize accent color with automatic WCAG ink contrast, and switch across 6 InkMD-inspired studio color palettes (Paper Light, Midnight Dark, Nordic Slate, Obsidian AMOLED, Forest Pine, Tokyo Dusk) plus system Auto mode.
+- **CORS-Safe Export Fallback**: Probes linked logos for cross-origin canvas access; when a host blocks CORS, external logos display cleanly in preview and Print while PNG/PDF exports swap automatically to a generated SVG institution monogram.
+- **Flexible Roll & Roster Engine**: Supports custom start/end roll ranges (up to 500 active rolls), roll prefixes (e.g., `24CSE01`), zero-padding, excluded rolls, optional student name rosters, `Mark Present` vs `Mark Absent` toggle, range syntax (`1-10`, `5..12`), and interactive click-to-toggle register tiles.
+- **Local-First Presets, History & Share Links**: Zero-backend storage in `localStorage` (`uniroll_register_v2`) with multi-class presets, searchable daily attendance history (365 records), JSON backup/restore, and compact `?cfg=` URL sharing.
+- **Offline-First PWA & Exports**: Precaches all app shell files, local WOFF2 fonts, icons, `html2canvas@1.4.1`, and `jsPDF@2.5.1` inside `sw.js` (`uniroll-pwa-v1`) so PNG, A4 PDF, Web Share, WhatsApp summary text, UTF-8 CSV, and Print sheets work offline on Desktop and Mobile.

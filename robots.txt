@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# AI & Answer Engine Discovery (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://uniroll-csl.netlify.app/sitemap.xml
+LLMs-Txt: https://uniroll-csl.netlify.app/llms.txt
