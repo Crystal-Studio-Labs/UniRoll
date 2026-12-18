@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#173b38" />
+    <meta
+      name="description"
+      content="UniRoll by Crystal Studio Labs — Universal offline-first attendance register PWA. Mark present or absent roll numbers, customize institution branding via link, save history, and export PNG, PDF, CSV, or print sheets offline."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>UniRoll — Universal Attendance Register</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./vendor/html2canvas.min.js"></script>
+    <script defer src="./vendor/jspdf.umd.min.js"></script>
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/parser.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/branding.js"></script>
+    <script defer src="./js/export.js"></script>
+    <script defer src="./js/pwa.js"></script>
+    <script defer src="./js/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand" aria-label="Institution and application identity">
+            <div class="brand-logo-wrap">
+              <img id="topbar-logo" class="brand-logo" alt="Institution logo" />
+            </div>
+            <div class="brand-text">
+              <strong id="topbar-institution" class="brand-title">UniRoll</strong>
+              <span id="topbar-department" class="brand-subtitle">Daily Attendance</span>
+            </div>
+          </div>
+
+          <nav class="topbar-actions" aria-label="Register controls">
+            <span id="offline-badge" class="status-pill offline-pill" hidden>Offline</span>
+            <label class="sr-only" for="preset-select">Active class preset</label>
+            <select id="preset-select" class="topbar-select" aria-label="Active class preset"></select>
+            <button id="history-button" class="topbar-btn" type="button">
+              History
+              <span id="history-count-badge" class="count-badge" hidden>0</span>
+            </button>
+            <button id="setup-button" class="topbar-btn" type="button">Setup</button>
+            <button id="theme-button" class="topbar-btn" type="button" aria-label="Cycle theme mode">
+              Theme: <span id="theme-label">Auto</span>
+            </button>
+            <button id="install-button" class="topbar-btn topbar-btn-accent" type="button" hidden>
+              Install
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="workspace" id="main-workspace" data-mobile-view="entry">
+        <section id="share-import-banner" class="notice-banner notice-banner-accent" aria-live="polite" hidden>
+          <div class="notice-banner-content">
+            <strong>Shared setup link</strong>
+            <p id="share-import-summary">A shared institution and class setup was detected in this link.</p>
+          </div>
+          <div class="notice-banner-actions">
+            <button id="apply-share-btn" class="primary-button btn-sm" type="button">Apply setup</button>
+            <button id="dismiss-share-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
+          </div>
+        </section>
+
+        <section id="ios-install-banner" class="notice-banner" aria-live="polite" hidden>
+          <div class="notice-banner-content">
+            <strong>Install on iPhone or iPad</strong>
+            <p>Tap Safari&rsquo;s Share button and choose <strong>Add to Home Screen</strong> for offline access.</p>
+          </div>
+          <div class="notice-banner-actions">
+            <button id="dismiss-ios-btn" class="secondary-button btn-sm" type="button">Dismiss</button>
+          </div>
+        </section>
+
+        <div class="page-intro">
+          <div>
+            <p class="eyebrow" id="workspace-eyebrow">Daily attendance</p>
+            <h1 id="page-title">Mark the register in seconds.</h1>
+          </div>
+          <div class="legend" aria-label="Attendance legend">
+            <span><i class="dot present-dot" aria-hidden="true"></i> Present</span>
+            <span><i class="dot absent-dot" aria-hidden="true"></i> Absent</span>
+          </div>
+        </div>
+
+        <div id="mobile-view-bar" class="mobile-view-bar" aria-label="Mobile view switcher">
+          <div class="segmented-control" role="group" aria-label="Switch workspace panel">
+            <button id="mobile-tab-entry" class="seg-btn is-active" type="button" aria-pressed="true">
+              Mark Entry
+            </button>
+            <button id="mobile-tab-register" class="seg-btn" type="button" aria-pressed="false">
+              Register Card
+            </button>
+          </div>
+          <div id="mobile-quick-stats" class="quick-stats-pill" aria-live="polite">0 / 52 &middot; 0%</div>
+        </div>
+
+        <div class="content-grid">
+          <aside class="entry-panel" id="entry-panel" aria-label="Attendance entry">
+            <div class="field-group">
+              <label for="date">Date</label>
+              <input id="date" type="date" />
+            </div>
+
+            <div class="quick-meta-grid" aria-label="Quick class details">
+              <div class="field-group field-compact">
+                <label for="quick-section">Section</label>
+                <input id="quick-section" type="text" maxlength="24" placeholder="e.g. C" />
+              </div>
+              <div class="field-group field-compact">
+                <label for="quick-period">Period</label>
+                <input id="quick-period" type="text" maxlength="32" placeholder="e.g. 09:00 AM" />
+              </div>
+              <div class="field-group field-compact">
+                <label for="quick-subject">Subject</label>
+                <input id="quick-subject" type="text" maxlength="64" placeholder="e.g. Data Structures" />
+              </div>
+              <div class="field-group field-compact">
+                <label for="quick-faculty">Faculty</label>
+                <input id="quick-faculty" type="text" maxlength="64" placeholder="e.g. Prof. Rao" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="entry-mode-label">Entry mode</span>
+              <div class="segmented-control mode-toggle" role="group" aria-labelledby="entry-mode-label">
+                <button
+                  id="mode-present-btn"
+                  class="seg-btn is-active"
+                  type="button"
+                  data-mode="present"
+                  aria-pressed="true"
+                >
+                  Mark Present
+                </button>
+                <button
+                  id="mode-absent-btn"
+                  class="seg-btn"
+                  type="button"
+                  data-mode="absent"
+                  aria-pressed="false"
+                >
+                  Mark Absent
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label id="roll-input-label" for="roll-input">Present roll numbers</label>
+                <div class="inline-actions">
+                  <button class="text-button" id="all-present-btn" type="button">All present</button>
+                  <button class="text-button" id="sample-button" type="button">Example</button>
+                </div>
+              </div>
+              <textarea
+                id="roll-input"
+                rows="8"
+                spellcheck="false"
+                placeholder="Type or paste roll numbers and ranges...&#10;&#10;1-8, 12 15 20"
+              ></textarea>
+              <p class="field-hint" id="roll-range-hint">
+                Spaces, commas, or ranges (1-10) all work. Rolls 1&ndash;52.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="entry-notes">Remarks <span class="label-optional">(optional)</span></label>
+              <input
+                id="entry-notes"
+                type="text"
+                maxlength="160"
+                placeholder="Topic covered, lab batch, or note..."
+              />
+            </div>
+
+            <div class="entry-actions">
+              <button class="primary-button" id="save-entry-btn" type="button">Save Entry</button>
+              <button class="secondary-button" id="update-button" type="button">Refresh</button>
+              <button class="reset-button" id="clear-button" type="button">Clear</button>
+            </div>
+            <p class="input-feedback" id="input-feedback" aria-live="polite"></p>
+          </aside>
+
+          <section class="register-area" id="register-area" aria-label="Generated attendance register">
+            <div class="register-toolbar">
+              <p class="toolbar-hint">Click any roll tile to toggle <strong>P / A</strong></p>
+              <div class="export-controls" role="group" aria-label="Export and share actions">
+                <button class="icon-button" id="png-button" type="button" title="Export register as PNG">PNG</button>
+                <button class="icon-button" id="pdf-button" type="button" title="Export register as PDF">PDF</button>
+                <button class="icon-button" id="share-button" type="button" title="Share register">Share</button>
+                <button class="icon-button" id="copy-button" type="button" title="Copy summary text">Copy</button>
+                <button class="icon-button" id="csv-button" type="button" title="Export CSV">CSV</button>
+                <button class="icon-button" id="print-button" type="button" title="Print register">Print</button>
+              </div>
+            </div>
+
+            <div id="export-card" class="register-card">
+              <div class="export-heading">
+                <div class="card-institution-row">
+                  <div class="card-brand-left">
+                    <div class="card-logo-wrap">
+                      <img id="card-logo" data-export-logo class="card-logo" alt="Institution logo" />
+                    </div>
+                    <div class="card-org-text">
+                      <p class="card-institution" id="card-institution">UniRoll</p>
+                      <p class="card-department" id="card-department">Daily Attendance</p>
+                    </div>
+                  </div>
+                  <div class="card-date-block">
+                    <p class="eyebrow" id="register-section">Section C</p>
+                    <h2 id="register-date">Choose a date</h2>
+                  </div>
+                </div>
+
+                <div class="card-meta-strip" id="card-meta-strip">
+                  <span class="meta-chip" id="card-subject-wrap" hidden>
+                    <strong>Subject:</strong> <span id="card-subject"></span>
+                  </span>
+                  <span class="meta-chip" id="card-faculty-wrap" hidden>
+                    <strong>Faculty:</strong> <span id="card-faculty"></span>
+                  </span>
+                  <span class="meta-chip" id="card-period-wrap" hidden>
+                    <strong>Period:</strong> <span id="card-period"></span>
+                  </span>
+                  <span class="meta-chip meta-chip-mode" id="card-mode-label">Marked: Present</span>
+                </div>
+              </div>
+
+              <div class="stats-row">
+                <div><span id="present-count">0</span><small>Present</small></div>
+                <div><span id="absent-count">52</span><small>Absent</small></div>
+                <div><span id="total-count">52</span><small>Total</small></div>
+                <div><span id="percentage">0%</span><small>Attendance</small></div>
+              </div>
+
+              <div class="sequence-label-row">
+                <span>Roll-wise status</span>
+                <span id="card-group-label">Groups of 4</span>
+              </div>
+
+              <div class="attendance-grid" id="attendance-grid" aria-live="polite"></div>
+
+              <p class="card-notes-row" id="card-notes-row" hidden>
+                <strong>Remarks:</strong> <span id="card-notes"></span>
+              </p>
+
+              <p class="register-footnote">
+                <span>P = Present &nbsp;&middot;&nbsp; A = Absent</span>
+                <span id="card-preset-footnote">Default Class</span>
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div id="mobile-export-bar" class="mobile-export-bar" aria-label="Quick mobile actions">
+        <button class="mobile-bar-btn mobile-bar-primary" id="mobile-save-btn" type="button">Save</button>
+        <button class="mobile-bar-btn" id="mobile-png-btn" type="button">PNG</button>
+        <button class="mobile-bar-btn" id="mobile-pdf-btn" type="button">PDF</button>
+        <button class="mobile-bar-btn" id="mobile-share-btn" type="button">Share</button>
+        <button class="mobile-bar-btn" id="mobile-copy-btn" type="button">Copy</button>
+      </div>
+    </div>
+
+  </body>
+</html>
