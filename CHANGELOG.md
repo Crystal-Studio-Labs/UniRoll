@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to **UniRoll** by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** are documented in this file.
+
+---
+
+## [1.0.0] — 2026-12-18
+
+### Added
+- **Universal Rebrand (`UniRoll`)**: Complete rebrand under Crystal Studio Labs with custom geometric ledger SVG icon, adaptive maskable PNG icons (`192px`, `512px`, `180px` Apple touch icon), and `manifest.webmanifest`.
+- **Link-Only Institution Branding (`js/branding.js`, `js/config.js`)**: Custom college name, department subtitle, `http(s)://` logo link input (no file upload), WCAG-contrast accent color picker & presets, Light/Dark/Auto theme toggle, and smart CORS export fallback to SVG monogram.
+- **Flexible Rosters & Presets (`js/parser.js`, `js/storage.js`)**: Configurable `startRoll`–`endRoll` (up to 500), prefixes, zero-padding, excluded rolls, optional student name rosters, `Mark Present` / `Mark Absent` mode toggle, range input syntax (`1-10`), click-to-toggle grid tiles, multi-class presets, and daily history log (`uniroll_register_v2` with migration from legacy `rollcall-register-entry`).
+- **Share & Backup Workflows**: Shareable `?cfg=` configuration links and full JSON backup export/restore.
+- **Offline-First Export & PWA Suite (`js/export.js`, `js/pwa.js`, `sw.js`, `vendor/`, `assets/fonts/`)**: Bundled `html2canvas@1.4.1`, `jsPDF@2.5.1`, and `Manrope` / `DM Mono` WOFF2 fonts; added PNG, A4 PDF, Web Share API, WhatsApp-ready text summary, UTF-8 CSV, and `@media print` exports, plus mobile `Mark Entry` / `Register Card` tabs and sticky bottom bar.
+- **Test & Security Suite (`tests/`, `SECURITY.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`)**: 23 Node built-in tests (`node --test tests/*.test.js`), strict URL/input sanitization, and Vercel HTTP security headers (`vercel.json`).
