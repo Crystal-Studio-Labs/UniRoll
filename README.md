@@ -7,7 +7,7 @@
 # UniRoll
 
 **Universal, Offline-First Attendance Register PWA for Any College, Department, or Class.**  
-Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with **InkMD-Inspired Studio UI**, **Link-Only Institution Branding**, **6 Color Themes**, **Offline PNG/PDF/CSV Export**, and **Responsive Mobile + Desktop UX**.
+Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with **InkMD-Inspired Studio UI**, **Link-Only Institution Branding**, **White / Black / Auto Themes**, **Offline PNG/PDF/CSV Export**, and **Responsive Mobile Bottom Navigation**.
 
 <p>
   <a href="https://uniroll-csl.netlify.app/">🌐 Launch Web App</a> •
@@ -82,8 +82,8 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 | Area | Capabilities Included |
 | :--- | :--- |
-| **Link-Only Institution Branding** | Set your **Institution Name**, **Department**, **Custom Accent Color** (with WCAG contrast calculation), **6 InkMD-Inspired Studio Themes** (*Paper Light*, *Midnight Dark*, *Nordic Slate*, *Obsidian AMOLED*, *Forest Pine*, *Tokyo Dusk* + *Auto*), and **College Logo URL** (`http://` / `https://` only — zero file upload). Automatically generates an SVG monogram fallback whenever no logo is set or an external host blocks canvas capture. |
-| **Studio Workspace & `Ctrl+K` Palette** | Full-viewport split-pane desktop interface with **Command Palette (`Ctrl+K` / `Cmd+K`)**, `Ctrl+S` save shortcut, `EXPORT ▾` dropdown menu, and mobile segmented tabs with `>= 44px` touch targets + sticky action bar. |
+| **Link-Only Institution Branding** | Set your **Institution Name**, **Department**, **Custom Accent Color** (with WCAG contrast calculation), **White / Black / Auto Themes**, and **College Logo URL** (`http://` / `https://` only — zero file upload). Automatically generates an SVG monogram fallback whenever no logo is set or an external host blocks canvas capture. |
+| **Studio Workspace, About & Mobile Nav** | Full-viewport split-pane desktop interface with **Command Palette (`Ctrl+K` / `Cmd+K`)**, `Ctrl+S` save shortcut, `EXPORT ▾` dropdown menu, **About UniRoll** modal, and a 5-tab **Mobile Bottom Navigation Bar** (`Entry`, `Register`, `Export`, `History`, `Menu`) with `>= 44px` touch targets. |
 | **Fully Flexible Roll Rosters** | Configure custom **Start → End Roll Numbers** (up to 500 active rolls), **Roll Prefixes** (e.g., `24CSE`), **Zero-Padding** (`24CSE01`), **Excluded Rolls** (dropped/lateral numbers), **Grouping Size** (`4`, `5`, `10`, or `Auto`), and optional **Student Name Rosters** (`Roll, Name`). |
 | **Fast Dual-Mode Attendance Entry** | Switch instantly between **Mark Present** and **Mark Absent**, paste spaces/commas/newlines/ranges (`1-10`, `24CSE01-24CSE05`), get strict feedback for invalid/out-of-range/duplicate tokens, or click/tap any roll tile directly in the register grid to flip **P / A**. |
 | **Multi-Class Presets & History** | Save, duplicate, and switch between multiple class presets (`Section`, `Subject`, `Faculty`, `Period`). Log daily registers into searchable **Attendance History** (up to 365 entries) with JSON backup/restore and automatic migration from legacy local storage keys. |
@@ -156,7 +156,7 @@ UniRoll/
 ├── index.html                        # App shell, setup modal, history drawer & mobile tabs
 ├── styles.css                        # Light/Dark themes, responsive breakpoints & @media print
 ├── manifest.webmanifest              # Standalone PWA manifest & app shortcuts
-├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v2)
+├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v3)
 ├── netlify.toml                      # Netlify static publish, security & PWA headers
 ├── vercel.json                       # Vercel static routing, manifest MIME & security headers
 ├── robots.txt                        # Search & AI crawler directives (SEO / AEO / GEO)
