@@ -10,14 +10,12 @@
 
   const MAX_ROLL_SPAN = 500;
   const STUDIO_THEMES = Object.freeze([
-    Object.freeze({ id: 'paper', label: 'Paper Light', isDark: false, themeColor: '#f8fafc' }),
-    Object.freeze({ id: 'midnight', label: 'Midnight Dark', isDark: true, themeColor: '#1a1a1a' }),
-    Object.freeze({ id: 'nordic', label: 'Nordic Slate', isDark: true, themeColor: '#1e293b' }),
-    Object.freeze({ id: 'obsidian', label: 'Obsidian AMOLED', isDark: true, themeColor: '#0a0a0d' }),
-    Object.freeze({ id: 'forest', label: 'Forest Pine', isDark: true, themeColor: '#10241d' }),
-    Object.freeze({ id: 'tokyo', label: 'Tokyo Dusk', isDark: true, themeColor: '#1d1e29' }),
+    Object.freeze({ id: 'light', label: 'White', isDark: false, themeColor: '#f8fafc' }),
+    Object.freeze({ id: 'dark', label: 'Black', isDark: true, themeColor: '#0a0a0a' }),
   ]);
-  const VALID_THEMES = new Set(['auto', 'light', 'dark', ...STUDIO_THEMES.map((t) => t.id)]);
+  const VALID_THEMES = new Set(['auto', 'light', 'dark']);
+  const LEGACY_LIGHT_THEMES = new Set(['paper', 'white', 'light']);
+  const LEGACY_DARK_THEMES = new Set(['midnight', 'nordic', 'obsidian', 'forest', 'tokyo', 'black', 'dark']);
   const VALID_GROUP_SIZES = new Set([4, 5, 10]);
 
   const DEFAULT_BRANDING = Object.freeze({
@@ -199,9 +197,17 @@
 
     const logoUrl = sanitizeLogoUrl(src.logoUrl);
     const accentColor = computeAccentTokens(src.accentColor).accent;
-    const theme = typeof src.theme === 'string' && VALID_THEMES.has(src.theme)
-      ? src.theme
-      : DEFAULT_BRANDING.theme;
+    const rawTheme = typeof src.theme === 'string' ? src.theme.trim().toLowerCase() : '';
+    let theme = DEFAULT_BRANDING.theme;
+    if (rawTheme === 'auto') {
+      theme = 'auto';
+    } else if (LEGACY_LIGHT_THEMES.has(rawTheme)) {
+      theme = 'light';
+    } else if (LEGACY_DARK_THEMES.has(rawTheme)) {
+      theme = 'dark';
+    } else if (VALID_THEMES.has(rawTheme)) {
+      theme = rawTheme;
+    }
     const exportLightCard = typeof src.exportLightCard === 'boolean'
       ? src.exportLightCard
       : DEFAULT_BRANDING.exportLightCard;

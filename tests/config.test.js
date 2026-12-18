@@ -9,6 +9,7 @@ const config = require('../js/config.js');
 test('config exposes UMD attachment on globalThis.UniRoll.config', () => {
   assert.equal(globalThis.UniRoll.config, config);
   assert.equal(config.DEFAULT_BRANDING.institutionName, 'UniRoll');
+  assert.deepEqual(config.STUDIO_THEMES.map((t) => t.id), ['light', 'dark']);
   assert.equal(config.DEFAULT_PRESET.endRoll, 52);
   assert.equal(config.ACCENT_PRESETS.length, 6);
   assert.deepEqual(

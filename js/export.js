@@ -132,7 +132,7 @@
 
           if (exportLightCard && clonedDoc && clonedDoc.documentElement) {
             const rootStyle = clonedDoc.documentElement.style;
-            clonedDoc.documentElement.dataset.theme = 'paper';
+            clonedDoc.documentElement.dataset.theme = 'light';
             clonedDoc.documentElement.dataset.colorScheme = 'light';
             const lightSoft = rootStyle.getPropertyValue('--accent-soft-light').trim();
             if (lightSoft) {

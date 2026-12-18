@@ -13,12 +13,8 @@
   const IGNORED_INITIAL_WORDS = new Set(['of', 'and', 'for', 'the', 'in', 'at', 'on', 'to']);
 
   const STUDIO_THEMES = [
-    { id: 'paper', label: 'Paper Light', isDark: false, themeColor: '#f8fafc' },
-    { id: 'midnight', label: 'Midnight Dark', isDark: true, themeColor: '#1a1a1a' },
-    { id: 'nordic', label: 'Nordic Slate', isDark: true, themeColor: '#1e293b' },
-    { id: 'obsidian', label: 'Obsidian AMOLED', isDark: true, themeColor: '#0a0a0d' },
-    { id: 'forest', label: 'Forest Pine', isDark: true, themeColor: '#10241d' },
-    { id: 'tokyo', label: 'Tokyo Dusk', isDark: true, themeColor: '#1d1e29' },
+    { id: 'light', label: 'White', isDark: false, themeColor: '#f8fafc' },
+    { id: 'dark', label: 'Black', isDark: true, themeColor: '#0a0a0a' },
   ];
   const STUDIO_THEME_MAP = new Map(STUDIO_THEMES.map((t) => [t.id, t]));
 
@@ -143,17 +139,19 @@
   }
 
   function resolveStudioThemeId(preference, rootObj) {
-    if (preference === 'light') return 'paper';
-    if (preference === 'dark') return 'midnight';
-    if (STUDIO_THEME_MAP.has(preference)) return preference;
+    const clean = String(preference || '').trim().toLowerCase();
+    if (clean === 'light' || clean === 'white' || clean === 'paper') return 'light';
+    if (clean === 'dark' || clean === 'black' || clean === 'midnight' || clean === 'nordic' || clean === 'obsidian' || clean === 'forest' || clean === 'tokyo') {
+      return 'dark';
+    }
     const prefersDark = Boolean(rootObj.matchMedia && rootObj.matchMedia('(prefers-color-scheme: dark)').matches);
-    return prefersDark ? 'midnight' : 'paper';
+    return prefersDark ? 'dark' : 'light';
   }
 
   /**
-   * Resolves theme ('auto' | InkMD studio themes), updates DOM attributes, CSS accent vars, and meta theme-color.
+   * Resolves theme ('auto' | 'light' (White) | 'dark' (Black)), updates DOM attributes, CSS accent vars, and meta theme-color.
    * @param {{ theme?: string, accentColor?: string }} branding
-   * @returns {{ theme: string, isDark: boolean, tokens: object }}
+   * @returns {{ theme: 'light'|'dark', isDark: boolean, tokens: object }}
    */
   function applyThemeAndAccent(branding = {}) {
     const doc = root.document;
