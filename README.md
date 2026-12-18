@@ -11,6 +11,7 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 <p>
   <a href="https://uniroll-csl.netlify.app/">🌐 Launch Web App</a> •
+  <a href="https://github.com/Crystal-Studio-Labs/UniRoll/releases">📦 Releases</a> •
   <a href="#-preview-gallery">🖼️ Gallery</a> •
   <a href="#-key-capabilities">✨ Features</a> •
   <a href="#-link-only-logo--cors-behavior">🔗 Link Branding</a> •
@@ -21,7 +22,7 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 <!-- Core Tech Stack -->
 [![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
-[![CSS3](https://img.shields.io/badge/CSS3-6%20Studio%20Themes-1572B6?style=for-the-badge&logo=css3&logoColor=white)](styles.css)
+[![CSS3](https://img.shields.io/badge/CSS3-White%20%2F%20Black%20%2F%20Auto-1572B6?style=for-the-badge&logo=css3&logoColor=white)](styles.css)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Zero%20Build%20UMD-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](js/app.js)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20First-176b5a?style=for-the-badge&logo=pwa&logoColor=white)](manifest.webmanifest)
 [![Node Test](https://img.shields.io/badge/Tests-23%2F23%20Passing-339933?style=for-the-badge&logo=node.js&logoColor=white)](tests/parser.test.js)
@@ -29,6 +30,7 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 <!-- Project Health & Release Metadata -->
 [![Live Demo](https://img.shields.io/badge/Live%20Web%20App-uniroll--csl.netlify.app-ea580c?style=for-the-badge&logo=netlify&logoColor=white)](https://uniroll-csl.netlify.app/)
+[![Release](https://img.shields.io/github/v/release/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=ea580c&logo=github)](https://github.com/Crystal-Studio-Labs/UniRoll/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-176b5a?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=FFD700&logo=star)](https://github.com/Crystal-Studio-Labs/UniRoll/stargazers)
 [![Forks](https://img.shields.io/github/forks/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=E91E63&logo=git)](https://github.com/Crystal-Studio-Labs/UniRoll/network/members)
@@ -55,8 +57,8 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 <table align="center">
   <thead>
     <tr>
-      <th width="70%">Desktop Workspace — Editorial Paper Light &amp; High-Contrast Dark Mode</th>
-      <th width="30%">Mobile PWA — Register Card &amp; Sticky Export Bar</th>
+      <th width="70%">Desktop Workspace — White &amp; Black Themes</th>
+      <th width="30%">Mobile PWA — Register Card &amp; Bottom Navigation Bar</th>
     </tr>
   </thead>
   <tbody>
@@ -116,7 +118,7 @@ flowchart TD
     App --> Export["js/export.js — PNG, PDF, Share, CSV, Summary & Print"]
     App --> PWA["js/pwa.js — Service Worker, Install Prompt & Offline State"]
     Local["vendor/ + assets/fonts/ + assets/icons/"] --> Export
-    SW["sw.js (uniroll-pwa-v1) + manifest.webmanifest"] --> PWA
+    SW["sw.js (uniroll-pwa-v3) + manifest.webmanifest"] --> PWA
 ```
 
 Read the complete subsystem breakdown in [ARCHITECTURE.md](ARCHITECTURE.md) and threat model in [SECURITY.md](SECURITY.md).
@@ -153,8 +155,8 @@ for f in js/*.js sw.js; do node --check "$f"; done
 
 ```text
 UniRoll/
-├── index.html                        # App shell, setup modal, history drawer & mobile tabs
-├── styles.css                        # Light/Dark themes, responsive breakpoints & @media print
+├── index.html                        # App shell, setup/About modals, sheets & mobile nav
+├── styles.css                        # White/Black themes, bottom nav & @media print
 ├── manifest.webmanifest              # Standalone PWA manifest & app shortcuts
 ├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v3)
 ├── netlify.toml                      # Netlify static publish, security & PWA headers
@@ -164,7 +166,7 @@ UniRoll/
 ├── llms.txt                          # Machine-readable AI discovery spec
 ├── js/
 │   ├── app.js                        # Studio UI controller, Ctrl+K Command Palette & interactive grid
-│   ├── branding.js                   # Link-only logo loader, CORS probe & 6-theme studio applier
+│   ├── branding.js                   # Link-only logo loader, CORS probe & White/Black/Auto applier
 │   ├── config.js                     # Schemas, http(s) URL guard, accent tokens & ?cfg= codec
 │   ├── export.js                     # PNG, PDF, Web Share, CSV, summary text & print engine
 │   ├── parser.js                     # Flexible roll builder, range/prefix parser & date utils
@@ -208,6 +210,7 @@ UniRoll/
     <a href="CONTRIBUTING.md">Contributing</a> •
     <a href="SECURITY.md">Security Policy</a> •
     <a href="CHANGELOG.md">Changelog</a> •
+    <a href="https://github.com/Crystal-Studio-Labs/UniRoll/releases">Releases</a> •
     <a href="https://uniroll-csl.netlify.app/">Live Web App</a>
   </p>
 </div>
