@@ -1,15 +1,16 @@
 <div align="center">
 
-<a href="https://github.com/Crystal-Studio-Labs/UniRoll">
+<a href="https://uniroll-csl.netlify.app/">
   <img src="assets/icons/icon.svg" alt="UniRoll Logo" width="96" height="96" />
 </a>
 
 # UniRoll
 
 **Universal, Offline-First Attendance Register PWA for Any College, Department, or Class.**  
-Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with **Zero-Build Vanilla JS**, **Link-Only Institution Branding**, **Offline PNG/PDF/CSV Export**, and **Responsive Mobile + Desktop UX**.
+Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with **InkMD-Inspired Studio UI**, **Link-Only Institution Branding**, **6 Color Themes**, **Offline PNG/PDF/CSV Export**, and **Responsive Mobile + Desktop UX**.
 
 <p>
+  <a href="https://uniroll-csl.netlify.app/">🌐 Launch Web App</a> •
   <a href="#-preview-gallery">🖼️ Gallery</a> •
   <a href="#-key-capabilities">✨ Features</a> •
   <a href="#-link-only-logo--cors-behavior">🔗 Link Branding</a> •
@@ -20,13 +21,14 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 <!-- Core Tech Stack -->
 [![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
-[![CSS3](https://img.shields.io/badge/CSS3-Light%20%26%20Dark-1572B6?style=for-the-badge&logo=css3&logoColor=white)](styles.css)
+[![CSS3](https://img.shields.io/badge/CSS3-6%20Studio%20Themes-1572B6?style=for-the-badge&logo=css3&logoColor=white)](styles.css)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Zero%20Build%20UMD-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](js/app.js)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20First-176b5a?style=for-the-badge&logo=pwa&logoColor=white)](manifest.webmanifest)
 [![Node Test](https://img.shields.io/badge/Tests-23%2F23%20Passing-339933?style=for-the-badge&logo=node.js&logoColor=white)](tests/parser.test.js)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel%20Static-000000?style=for-the-badge&logo=vercel&logoColor=white)](vercel.json)
+[![Netlify](https://img.shields.io/badge/Hosted%20On-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://uniroll-csl.netlify.app/)
 
 <!-- Project Health & Release Metadata -->
+[![Live Demo](https://img.shields.io/badge/Live%20Web%20App-uniroll--csl.netlify.app-ea580c?style=for-the-badge&logo=netlify&logoColor=white)](https://uniroll-csl.netlify.app/)
 [![License](https://img.shields.io/badge/License-MIT-176b5a?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=FFD700&logo=star)](https://github.com/Crystal-Studio-Labs/UniRoll/stargazers)
 [![Forks](https://img.shields.io/github/forks/Crystal-Studio-Labs/UniRoll?style=for-the-badge&color=E91E63&logo=git)](https://github.com/Crystal-Studio-Labs/UniRoll/network/members)
@@ -80,7 +82,8 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 
 | Area | Capabilities Included |
 | :--- | :--- |
-| **Link-Only Institution Branding** | Set your **Institution Name**, **Department**, **Custom Accent Color** (with WCAG contrast calculation), **Light / Dark / Auto Theme**, and **College Logo URL** (`http://` / `https://` only — zero file upload). Automatically generates an SVG monogram fallback whenever no logo is set or an external host blocks canvas capture. |
+| **Link-Only Institution Branding** | Set your **Institution Name**, **Department**, **Custom Accent Color** (with WCAG contrast calculation), **6 InkMD-Inspired Studio Themes** (*Paper Light*, *Midnight Dark*, *Nordic Slate*, *Obsidian AMOLED*, *Forest Pine*, *Tokyo Dusk* + *Auto*), and **College Logo URL** (`http://` / `https://` only — zero file upload). Automatically generates an SVG monogram fallback whenever no logo is set or an external host blocks canvas capture. |
+| **Studio Workspace & `Ctrl+K` Palette** | Full-viewport split-pane desktop interface with **Command Palette (`Ctrl+K` / `Cmd+K`)**, `Ctrl+S` save shortcut, `EXPORT ▾` dropdown menu, and mobile segmented tabs with `>= 44px` touch targets + sticky action bar. |
 | **Fully Flexible Roll Rosters** | Configure custom **Start → End Roll Numbers** (up to 500 active rolls), **Roll Prefixes** (e.g., `24CSE`), **Zero-Padding** (`24CSE01`), **Excluded Rolls** (dropped/lateral numbers), **Grouping Size** (`4`, `5`, `10`, or `Auto`), and optional **Student Name Rosters** (`Roll, Name`). |
 | **Fast Dual-Mode Attendance Entry** | Switch instantly between **Mark Present** and **Mark Absent**, paste spaces/commas/newlines/ranges (`1-10`, `24CSE01-24CSE05`), get strict feedback for invalid/out-of-range/duplicate tokens, or click/tap any roll tile directly in the register grid to flip **P / A**. |
 | **Multi-Class Presets & History** | Save, duplicate, and switch between multiple class presets (`Section`, `Subject`, `Faculty`, `Period`). Log daily registers into searchable **Attendance History** (up to 365 entries) with JSON backup/restore and automatic migration from legacy local storage keys. |
@@ -139,11 +142,10 @@ node --test tests/*.test.js
 for f in js/*.js sw.js; do node --check "$f"; done
 ```
 
-### Deploy to Vercel
+### Deploy to Netlify or Vercel
 
-1. Import `Crystal-Studio-Labs/UniRoll` (or your fork) into Vercel.
-2. Leave the **Framework Preset** as **Other** (no build command or output directory override required).
-3. [vercel.json](vercel.json) configures `cleanUrls`, security headers, `Content-Type: application/manifest+json`, and `no-cache` headers on `/sw.js`.
+- **Netlify (Primary Production Host)**: Live at [uniroll-csl.netlify.app](https://uniroll-csl.netlify.app/) via [netlify.toml](netlify.toml) (`publish = "."`, security headers, `no-cache` on `/sw.js`, and `/llms.txt` / `/manifest.webmanifest` content-types).
+- **Vercel Static**: Import `Crystal-Studio-Labs/UniRoll` with Framework Preset **Other**; [vercel.json](vercel.json) configures `cleanUrls`, security headers, and Service Worker caching rules.
 
 ---
 
@@ -154,11 +156,15 @@ UniRoll/
 ├── index.html                        # App shell, setup modal, history drawer & mobile tabs
 ├── styles.css                        # Light/Dark themes, responsive breakpoints & @media print
 ├── manifest.webmanifest              # Standalone PWA manifest & app shortcuts
-├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v1)
+├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v2)
+├── netlify.toml                      # Netlify static publish, security & PWA headers
 ├── vercel.json                       # Vercel static routing, manifest MIME & security headers
+├── robots.txt                        # Search & AI crawler directives (SEO / AEO / GEO)
+├── sitemap.xml                       # XML sitemap for https://uniroll-csl.netlify.app/
+├── llms.txt                          # Machine-readable AI discovery spec
 ├── js/
-│   ├── app.js                        # Main controller, accessible modals & interactive grid
-│   ├── branding.js                   # Link-only logo loader, CORS probe & monogram generator
+│   ├── app.js                        # Studio UI controller, Ctrl+K Command Palette & interactive grid
+│   ├── branding.js                   # Link-only logo loader, CORS probe & 6-theme studio applier
 │   ├── config.js                     # Schemas, http(s) URL guard, accent tokens & ?cfg= codec
 │   ├── export.js                     # PNG, PDF, Web Share, CSV, summary text & print engine
 │   ├── parser.js                     # Flexible roll builder, range/prefix parser & date utils
@@ -168,7 +174,8 @@ UniRoll/
 ├── assets/
 │   ├── fonts/                        # Locally bundled Manrope & DM Mono WOFF2 fonts
 │   ├── icons/                        # Vector SVG & PNG/maskable PWA icons
-│   └── screenshots/                  # Desktop Light, Desktop Dark & Mobile gallery previews
+│   ├── screenshots/                  # Desktop Light, Desktop Dark & Mobile gallery previews
+│   └── social/                       # 1200x630 OpenGraph & Twitter preview card (og-image.png)
 ├── tests/                            # Node built-in unit tests (config, parser, storage)
 ├── ARCHITECTURE.md                   # System architecture & data-flow reference
 ├── CHANGELOG.md                      # Version release history
@@ -200,6 +207,7 @@ UniRoll/
     <a href="ARCHITECTURE.md">Architecture</a> •
     <a href="CONTRIBUTING.md">Contributing</a> •
     <a href="SECURITY.md">Security Policy</a> •
-    <a href="CHANGELOG.md">Changelog</a>
+    <a href="CHANGELOG.md">Changelog</a> •
+    <a href="https://uniroll-csl.netlify.app/">Live Web App</a>
   </p>
 </div>

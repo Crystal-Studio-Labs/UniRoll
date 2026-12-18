@@ -54,7 +54,7 @@ If you discover a security vulnerability in **UniRoll**, please report it respon
 
 ### 4. Offline Bundled Dependencies & Transport Headers
 - **Zero Runtime CDN Reliance**: `html2canvas@1.4.1`, `jsPDF@2.5.1`, and `Manrope` / `DM Mono` fonts are vendored locally inside `vendor/` and `assets/fonts/` and precached by `sw.js`.
-- **HTTP Security Headers (`vercel.json`)**: Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, restrictive `Permissions-Policy`, and `no-cache` headers on `/sw.js`.
+- **HTTP Security Headers (`netlify.toml` & `vercel.json`)**: Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, restrictive `Permissions-Policy`, and `no-cache` headers on `/sw.js`.
 
 ---
 
