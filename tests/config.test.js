@@ -13,7 +13,7 @@ test('config exposes UMD attachment on globalThis.UniRoll.config', () => {
   assert.equal(config.ACCENT_PRESETS.length, 6);
   assert.deepEqual(
     config.ACCENT_PRESETS.map((p) => p.hex),
-    ['#176b5a', '#1d4ed8', '#9f1239', '#b45309', '#4338ca', '#334155'],
+    ['#ea580c', '#176b5a', '#1d4ed8', '#9f1239', '#4338ca', '#334155'],
   );
 });
 
@@ -77,7 +77,7 @@ test('computeAccentTokens validates #RRGGBB hex and selects accessible ink contr
   for (const bad of ['176b5a', '#abc', 'rgb(0,0,0)', '', null, undefined]) {
     const fallback = config.computeAccentTokens(bad);
     assert.equal(fallback.isValid, false);
-    assert.equal(fallback.accent, '#176b5a');
+    assert.equal(fallback.accent, '#ea580c');
   }
 });
 
@@ -97,7 +97,7 @@ test('sanitizeBranding enforces safe defaults, trims strings, and blocks unsafe 
     institutionName: 'Srusti Academy',
     department: '',
     logoUrl: '',
-    accentColor: '#176b5a',
+    accentColor: '#ea580c',
     theme: 'auto',
     exportLightCard: false,
   });

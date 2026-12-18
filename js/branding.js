@@ -8,9 +8,19 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  const DEFAULT_ACCENT = '#176b5a';
+  const DEFAULT_ACCENT = '#ea580c';
   const CORS_TIMEOUT_MS = 5000;
   const IGNORED_INITIAL_WORDS = new Set(['of', 'and', 'for', 'the', 'in', 'at', 'on', 'to']);
+
+  const STUDIO_THEMES = [
+    { id: 'paper', label: 'Paper Light', isDark: false, themeColor: '#f8fafc' },
+    { id: 'midnight', label: 'Midnight Dark', isDark: true, themeColor: '#1a1a1a' },
+    { id: 'nordic', label: 'Nordic Slate', isDark: true, themeColor: '#1e293b' },
+    { id: 'obsidian', label: 'Obsidian AMOLED', isDark: true, themeColor: '#0a0a0d' },
+    { id: 'forest', label: 'Forest Pine', isDark: true, themeColor: '#10241d' },
+    { id: 'tokyo', label: 'Tokyo Dusk', isDark: true, themeColor: '#1d1e29' },
+  ];
+  const STUDIO_THEME_MAP = new Map(STUDIO_THEMES.map((t) => [t.id, t]));
 
   function getConfigModule() {
     if (root.UniRoll && root.UniRoll.config) return root.UniRoll.config;
@@ -50,10 +60,11 @@
     return {
       accent: clean,
       accentHover: `#${darken(r)}${darken(g)}${darken(b)}`,
-      accentSoft: `#${mixWith(r, 255, 0.86)}${mixWith(g, 255, 0.86)}${mixWith(b, 255, 0.86)}`,
+      accentSoft: `#${mixWith(r, 255, 0.88)}${mixWith(g, 255, 0.88)}${mixWith(b, 255, 0.88)}`,
       accentSoftDark: `rgba(${r}, ${g}, ${b}, 0.22)`,
-      accentTextDark: `#${mixWith(r, 230, 0.55)}${mixWith(g, 247, 0.55)}${mixWith(b, 241, 0.55)}`,
-      accentInk: luminance > 0.62 ? '#111817' : '#ffffff',
+      accentTextDark: `#${mixWith(r, 244, 0.52)}${mixWith(g, 247, 0.52)}${mixWith(b, 250, 0.52)}`,
+      accentSelection: `rgba(${r}, ${g}, ${b}, 0.16)`,
+      accentInk: luminance > 0.62 ? '#0f172a' : '#ffffff',
       isValid: Boolean(match),
     };
   }
@@ -131,46 +142,49 @@
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
+  function resolveStudioThemeId(preference, rootObj) {
+    if (preference === 'light') return 'paper';
+    if (preference === 'dark') return 'midnight';
+    if (STUDIO_THEME_MAP.has(preference)) return preference;
+    const prefersDark = Boolean(rootObj.matchMedia && rootObj.matchMedia('(prefers-color-scheme: dark)').matches);
+    return prefersDark ? 'midnight' : 'paper';
+  }
+
   /**
-   * Resolves theme ('auto' | 'light' | 'dark'), updates DOM attributes, CSS accent vars, and meta theme-color.
+   * Resolves theme ('auto' | InkMD studio themes), updates DOM attributes, CSS accent vars, and meta theme-color.
    * @param {{ theme?: string, accentColor?: string }} branding
-   * @returns {{ theme: 'light'|'dark', tokens: object }}
+   * @returns {{ theme: string, isDark: boolean, tokens: object }}
    */
   function applyThemeAndAccent(branding = {}) {
     const doc = root.document;
-    const preference = branding && (branding.theme === 'light' || branding.theme === 'dark' || branding.theme === 'auto')
-      ? branding.theme
-      : 'auto';
-
-    let resolvedTheme = 'light';
-    if (preference === 'dark') {
-      resolvedTheme = 'dark';
-    } else if (preference === 'auto') {
-      const prefersDark = Boolean(root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches);
-      resolvedTheme = prefersDark ? 'dark' : 'light';
-    }
+    const preference = branding && typeof branding.theme === 'string' ? branding.theme.trim() : 'auto';
+    const resolvedTheme = resolveStudioThemeId(preference, root);
+    const meta = STUDIO_THEME_MAP.get(resolvedTheme) || STUDIO_THEMES[0];
+    const isDark = meta.isDark;
 
     const tokens = computeAccentTokens(branding ? branding.accentColor : DEFAULT_ACCENT);
 
     if (doc && doc.documentElement) {
       const el = doc.documentElement;
       el.dataset.theme = resolvedTheme;
+      el.dataset.colorScheme = isDark ? 'dark' : 'light';
       el.style.setProperty('--accent', tokens.accent);
       el.style.setProperty('--accent-hover', tokens.accentHover);
-      el.style.setProperty('--accent-soft', resolvedTheme === 'dark' ? tokens.accentSoftDark : tokens.accentSoft);
+      el.style.setProperty('--accent-soft', isDark ? tokens.accentSoftDark : tokens.accentSoft);
       el.style.setProperty('--accent-soft-light', tokens.accentSoft);
       el.style.setProperty('--accent-soft-dark', tokens.accentSoftDark);
-      el.style.setProperty('--accent-text-dark', tokens.accentTextDark || '#7ad3ba');
-      el.style.setProperty('--accent-text', resolvedTheme === 'dark' ? (tokens.accentTextDark || '#7ad3ba') : tokens.accent);
+      el.style.setProperty('--accent-text-dark', tokens.accentTextDark || '#fb923c');
+      el.style.setProperty('--accent-text', isDark ? (tokens.accentTextDark || '#fb923c') : tokens.accent);
+      el.style.setProperty('--selection', tokens.accentSelection || 'rgba(234, 88, 12, 0.16)');
       el.style.setProperty('--accent-ink', tokens.accentInk);
 
       const themeMeta = doc.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute('content', resolvedTheme === 'dark' ? '#0f1715' : '#173b38');
+        themeMeta.setAttribute('content', meta.themeColor);
       }
     }
 
-    return { theme: resolvedTheme, tokens };
+    return { theme: resolvedTheme, isDark, tokens };
   }
 
   function normalizeImgElements(imgElements) {
@@ -449,6 +463,7 @@
   }
 
   return {
+    STUDIO_THEMES,
     getInitials,
     buildMonogramDataUrl,
     applyThemeAndAccent,

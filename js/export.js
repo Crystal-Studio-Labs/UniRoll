@@ -132,7 +132,8 @@
 
           if (exportLightCard && clonedDoc && clonedDoc.documentElement) {
             const rootStyle = clonedDoc.documentElement.style;
-            clonedDoc.documentElement.dataset.theme = 'light';
+            clonedDoc.documentElement.dataset.theme = 'paper';
+            clonedDoc.documentElement.dataset.colorScheme = 'light';
             const lightSoft = rootStyle.getPropertyValue('--accent-soft-light').trim();
             if (lightSoft) {
               rootStyle.setProperty('--accent-soft', lightSoft);
@@ -143,7 +144,7 @@
             }
             if (clonedCard) {
               clonedCard.style.backgroundColor = '#ffffff';
-              clonedCard.style.color = '#16201f';
+              clonedCard.style.color = '#1e293b';
             }
           }
 

@@ -9,14 +9,22 @@
   'use strict';
 
   const MAX_ROLL_SPAN = 500;
-  const VALID_THEMES = new Set(['auto', 'light', 'dark']);
+  const STUDIO_THEMES = Object.freeze([
+    Object.freeze({ id: 'paper', label: 'Paper Light', isDark: false, themeColor: '#f8fafc' }),
+    Object.freeze({ id: 'midnight', label: 'Midnight Dark', isDark: true, themeColor: '#1a1a1a' }),
+    Object.freeze({ id: 'nordic', label: 'Nordic Slate', isDark: true, themeColor: '#1e293b' }),
+    Object.freeze({ id: 'obsidian', label: 'Obsidian AMOLED', isDark: true, themeColor: '#0a0a0d' }),
+    Object.freeze({ id: 'forest', label: 'Forest Pine', isDark: true, themeColor: '#10241d' }),
+    Object.freeze({ id: 'tokyo', label: 'Tokyo Dusk', isDark: true, themeColor: '#1d1e29' }),
+  ]);
+  const VALID_THEMES = new Set(['auto', 'light', 'dark', ...STUDIO_THEMES.map((t) => t.id)]);
   const VALID_GROUP_SIZES = new Set([4, 5, 10]);
 
   const DEFAULT_BRANDING = Object.freeze({
     institutionName: 'UniRoll',
     department: 'Daily Attendance',
     logoUrl: '',
-    accentColor: '#176b5a',
+    accentColor: '#ea580c',
     theme: 'auto',
     exportLightCard: true,
   });
@@ -39,10 +47,10 @@
   });
 
   const ACCENT_PRESETS = Object.freeze([
+    Object.freeze({ name: 'Studio Orange', hex: '#ea580c' }),
     Object.freeze({ name: 'Emerald', hex: '#176b5a' }),
     Object.freeze({ name: 'Royal Blue', hex: '#1d4ed8' }),
     Object.freeze({ name: 'Crimson', hex: '#9f1239' }),
-    Object.freeze({ name: 'Amber', hex: '#b45309' }),
     Object.freeze({ name: 'Indigo', hex: '#4338ca' }),
     Object.freeze({ name: 'Slate', hex: '#334155' }),
   ]);
@@ -156,9 +164,9 @@
       ? mixRgb(r, g, b, 255, 255, 255, 0.16)
       : mixRgb(r, g, b, 0, 0, 0, 0.18);
 
-    const accentSoft = mixRgb(r, g, b, 255, 255, 255, 0.86);
-    const accentSoftDark = mixRgb(r, g, b, 18, 24, 23, 0.72);
-    const accentTextDark = mixRgb(r, g, b, 230, 247, 241, 0.55);
+    const accentSoft = mixRgb(r, g, b, 255, 255, 255, 0.88);
+    const accentSoftDark = mixRgb(r, g, b, 18, 20, 22, 0.78);
+    const accentTextDark = mixRgb(r, g, b, 244, 247, 250, 0.52);
 
     return {
       accent,
@@ -166,6 +174,7 @@
       accentSoft,
       accentSoftDark,
       accentTextDark,
+      accentSelection: `rgba(${r}, ${g}, ${b}, 0.16)`,
       accentInk,
       isValid,
     };
@@ -423,6 +432,7 @@
 
   return {
     MAX_ROLL_SPAN,
+    STUDIO_THEMES,
     DEFAULT_BRANDING,
     DEFAULT_PRESET,
     ACCENT_PRESETS,
