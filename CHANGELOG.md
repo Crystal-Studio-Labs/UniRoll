@@ -7,7 +7,7 @@ All notable changes to **UniRoll** by **[Crystal Studio Labs](https://github.com
 ## [Unreleased] — 2026-12-18
 
 ### Added
-- **InkMD-Inspired Launch Splash Screen (`js/splash.js`, `index.html`, `styles.css`)**: Added a theme-adaptive (`White` / `Black` / `Auto`) launch splash screen featuring UniRoll's vector ledger mark, two-tone `UNIROLL` wordmark, hairline progress indicator, `Developed By Crystal Studio Labs` footer, pre-paint theme/accent flash prevention, `prefers-reduced-motion` support, and instant click/tap/`Esc` skip (`?nosplash=1` / `?splash=0` override).
+- **InkMD-Inspired Launch Splash Screen (`js/splash.js`, `index.html`, `styles.css`, `tests/splash.test.js`)**: Added a theme-adaptive (`White` / `Black` / `Auto`) launch splash screen featuring UniRoll's vector ledger mark, two-tone `UNIROLL` wordmark, hairline progress indicator, `Developed By Crystal Studio Labs` footer, pre-paint theme/accent/scroll-lock script, `prefers-reduced-motion` support, instant click/tap/`Esc` skip (`?nosplash=1` / `?splash=0` override), and 7 unit tests (`30/30` total suite passing).
 
 ### Changed
 - **PWA Manifest & Cache Alignment (`manifest.webmanifest`, `sw.js`)**: Updated `manifest.webmanifest` `background_color` / `theme_color` to `#ffffff`, precached `js/splash.js`, and bumped Service Worker cache to `uniroll-pwa-v5`.

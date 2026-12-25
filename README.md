@@ -25,7 +25,7 @@ Built by **[Crystal Studio Labs](https://github.com/Crystal-Studio-Labs)** with 
 [![CSS3](https://img.shields.io/badge/CSS3-White%20%2F%20Black%20%2F%20Auto-1572B6?style=for-the-badge&logo=css3&logoColor=white)](styles.css)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Zero%20Build%20UMD-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](js/app.js)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20First-176b5a?style=for-the-badge&logo=pwa&logoColor=white)](manifest.webmanifest)
-[![Node Test](https://img.shields.io/badge/Tests-23%2F23%20Passing-339933?style=for-the-badge&logo=node.js&logoColor=white)](tests/parser.test.js)
+[![Node Test](https://img.shields.io/badge/Tests-30%2F30%20Passing-339933?style=for-the-badge&logo=node.js&logoColor=white)](tests/parser.test.js)
 [![Vercel](https://img.shields.io/badge/Hosted%20On-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://uniroll.vercel.app/)
 
 <!-- Project Health & Release Metadata -->
