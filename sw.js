@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uniroll-pwa-v4';
+const CACHE_NAME = 'uniroll-pwa-v5';
 
 const PRECACHE_ASSETS = [
   './',
@@ -11,6 +11,7 @@ const PRECACHE_ASSETS = [
   './js/branding.js',
   './js/export.js',
   './js/pwa.js',
+  './js/splash.js',
   './js/app.js',
   './vendor/html2canvas.min.js',
   './vendor/jspdf.umd.min.js',

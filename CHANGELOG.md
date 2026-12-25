@@ -6,7 +6,11 @@ All notable changes to **UniRoll** by **[Crystal Studio Labs](https://github.com
 
 ## [Unreleased] — 2026-12-18
 
+### Added
+- **InkMD-Inspired Launch Splash Screen (`js/splash.js`, `index.html`, `styles.css`)**: Added a theme-adaptive (`White` / `Black` / `Auto`) launch splash screen featuring UniRoll's vector ledger mark, two-tone `UNIROLL` wordmark, hairline progress indicator, `Developed By Crystal Studio Labs` footer, pre-paint theme/accent flash prevention, `prefers-reduced-motion` support, and instant click/tap/`Esc` skip (`?nosplash=1` / `?splash=0` override).
+
 ### Changed
+- **PWA Manifest & Cache Alignment (`manifest.webmanifest`, `sw.js`)**: Updated `manifest.webmanifest` `background_color` / `theme_color` to `#ffffff`, precached `js/splash.js`, and bumped Service Worker cache to `uniroll-pwa-v5`.
 - **Primary Hosting Migrated to Vercel (`https://uniroll.vercel.app/`)**: Moved production hosting from Netlify to Vercel to eliminate the Netlify free-tier bottom HUD overlay interfering with `#mobile-bottom-nav` on phones, while preserving `netlify.toml` alongside `vercel.json`.
 - **Service Worker & Vercel Routing Fix (`vercel.json`, `sw.js`)**: Disabled `cleanUrls` (`"cleanUrls": false`) in `vercel.json` so `/index.html` returns `200 OK` directly instead of a `308` redirect during `sw.js` precaching, and bumped the Service Worker cache to `uniroll-pwa-v4`.
 - **SEO, Social Card & Documentation Alignment**: Updated canonical/OpenGraph/Twitter tags, `robots.txt`, `sitemap.xml`, `llms.txt`, `assets/social/og-image.png`, `index.html` About dialog, `ARCHITECTURE.md`, and `README.md` to reference `https://uniroll.vercel.app/`.

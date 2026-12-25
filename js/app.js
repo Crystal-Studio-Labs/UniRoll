@@ -8,6 +8,7 @@
     branding: brandingMod,
     export: exportMod,
     pwa: pwaMod,
+    splash: splashMod,
   } = window.UniRoll || {};
 
   if (!config || !parser || !storage || !brandingMod || !exportMod || !pwaMod) {
@@ -22,7 +23,8 @@
   }
 
   const els = {
-    // Topbar
+    // Splash & Topbar
+    splashScreen: $('splash-screen'),
     topbarLogo: $('topbar-logo'),
     topbarInstitution: $('topbar-institution'),
     topbarDepartment: $('topbar-department'),
@@ -230,6 +232,7 @@
   let logoDebounceTimer = null;
   let swApplyUpdateFn = null;
   let pwaCtrl = null;
+  let splashCtrl = null;
 
   const logoManager = brandingMod.createLogoManager({
     onStatusChange: renderLogoStatus,
@@ -1252,6 +1255,9 @@
   }
 
   function handleGlobalKeydown(e) {
+    if (splashCtrl && splashCtrl.isVisible()) {
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (activeModalEl === els.commandPaletteModal) {
@@ -1898,6 +1904,12 @@
 
   function init() {
     applyBrandingUI();
+    if (splashMod && typeof splashMod.initSplash === 'function') {
+      splashCtrl = splashMod.initSplash({ rootEl: els.splashScreen });
+    } else if (els.splashScreen) {
+      els.splashScreen.hidden = true;
+      els.splashScreen.setAttribute('aria-hidden', 'true');
+    }
     populatePresetSelects();
     syncQuickMetaInputs(getActivePreset());
     syncDraftInputs();

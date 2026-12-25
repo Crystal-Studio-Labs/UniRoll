@@ -118,7 +118,7 @@ flowchart TD
     App --> Export["js/export.js — PNG, PDF, Share, CSV, Summary & Print"]
     App --> PWA["js/pwa.js — Service Worker, Install Prompt & Offline State"]
     Local["vendor/ + assets/fonts/ + assets/icons/"] --> Export
-    SW["sw.js (uniroll-pwa-v4) + manifest.webmanifest"] --> PWA
+    SW["sw.js (uniroll-pwa-v5) + manifest.webmanifest"] --> PWA
 ```
 
 Read the complete subsystem breakdown in [ARCHITECTURE.md](ARCHITECTURE.md) and threat model in [SECURITY.md](SECURITY.md).
@@ -158,7 +158,7 @@ UniRoll/
 ├── index.html                        # App shell, setup/About modals, sheets & mobile nav
 ├── styles.css                        # White/Black themes, bottom nav & @media print
 ├── manifest.webmanifest              # Standalone PWA manifest & app shortcuts
-├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v4)
+├── sw.js                             # Offline-first Service Worker (uniroll-pwa-v5)
 ├── vercel.json                       # Vercel primary static routing, manifest MIME & security headers
 ├── netlify.toml                      # Optional Netlify static publish, security & PWA headers
 ├── robots.txt                        # Search & AI crawler directives (SEO / AEO / GEO)
@@ -171,6 +171,7 @@ UniRoll/
 │   ├── export.js                     # PNG, PDF, Web Share, CSV, summary text & print engine
 │   ├── parser.js                     # Flexible roll builder, range/prefix parser & date utils
 │   ├── pwa.js                        # Install prompt, offline status & SW update lifecycle
+│   ├── splash.js                     # InkMD-inspired launch splash & click/Esc skip
 │   └── storage.js                    # Versioned localStorage persistence, presets & history
 ├── vendor/                           # Offline-bundled html2canvas@1.4.1 & jsPDF@2.5.1
 ├── assets/

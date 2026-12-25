@@ -15,6 +15,7 @@ Thank you for helping improve **UniRoll** by **[Crystal Studio Labs](https://git
 | `js/branding.js` | Link-only logo manager, CORS probe, SVG monogram fallback & theme applier |
 | `js/export.js` | PNG, A4 PDF, Web Share, clipboard summary, CSV & print exporters |
 | `js/pwa.js`, `sw.js` | Service Worker lifecycle, precaching, install prompt & offline detection |
+| `js/splash.js` | InkMD-inspired launch splash lifecycle, reduced-motion & quick skip |
 | `js/app.js` | Main DOM state & accessible modal/drawer controller |
 | `vendor/`, `assets/` | Locally bundled `html2canvas`, `jsPDF`, WOFF2 fonts, SVG/PNG icons & gallery media |
 | `tests/` | Automated unit test suites using Node's built-in `node:test` runner |
